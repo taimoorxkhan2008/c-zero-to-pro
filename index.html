@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ From Zero to Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1524; --ink2:#111F35; --rail:#0E1B2E; --panel:#152439;
+  --paper:#FBF9F4; --paper2:#F3EFE6; --card:#FFFFFF;
+  --cyan:#25C9C0; --cyan-d:#159B94; --amber:#E8A33D; --amber-d:#C9822C;
+  --blue:#3B82F6; --violet:#8B5CF6; --green:#22B07D; --red:#E05252;
+  --bronze:#C08457; --silver:#9AA7B4; --gold:#E0B341;
+  --tx:#16233A; --tx2:#4B5C74; --tx3:#8494A8; --line:#E4DED2; --line2:#243B5C;
+  --line-d:#22344F;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--tx);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+::selection{background:var(--cyan);color:#04231f}
+.mono{font-family:var(--mono)}
+.disp{font-family:var(--disp)}
+
+/* ---------- Layout shell ---------- */
+#app{display:flex;min-height:100vh}
+.rail{width:248px;flex-shrink:0;background:var(--rail);color:#C7D4E4;position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line-d);display:flex;flex-direction:column}
+.rail-brand{padding:20px 20px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line-d)}
+.logo-mark{font-family:var(--mono);font-weight:700;font-size:19px;color:#04231f;background:var(--cyan);width:38px;height:38px;border-radius:9px;display:grid;place-items:center;letter-spacing:-1px;box-shadow:0 2px 0 var(--cyan-d)}
+.brand-txt{font-family:var(--disp);font-weight:700;font-size:15px;color:#fff;line-height:1.15}
+.brand-txt span{display:block;font-size:10.5px;font-weight:500;color:var(--cyan);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.rail-nav{padding:14px 12px;flex:1}
+.rail-sec{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#5E7690;padding:14px 10px 6px;font-weight:600}
+.rail-link{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:9px;font-size:14px;font-weight:500;color:#B4C3D6;transition:.15s;margin-bottom:1px}
+.rail-link:hover{background:#152841;color:#fff}
+.rail-link.on{background:var(--cyan);color:#04231f;font-weight:600;box-shadow:0 2px 0 var(--cyan-d)}
+.rail-link .ic{width:18px;text-align:center;font-size:15px}
+.rail-foot{padding:14px 18px;border-top:1px solid var(--line-d);font-size:11.5px;color:#5E7690}
+.rail-stats{display:flex;gap:8px;padding:12px}
+.rstat{flex:1;background:#0A1626;border:1px solid var(--line-d);border-radius:10px;padding:9px 8px;text-align:center}
+.rstat b{display:block;font-family:var(--mono);font-size:16px;color:#fff;font-weight:700}
+.rstat span{font-size:9.5px;color:#6B819B;text-transform:uppercase;letter-spacing:.08em}
+.rstat.fire b{color:var(--amber)} .rstat.xp b{color:var(--cyan)}
+
+main{flex:1;min-width:0}
+.wrap{max-width:1080px;margin:0 auto;padding:38px 44px 90px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(251,249,244,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 44px;height:58px;display:flex;align-items:center;gap:18px}
+.crumb{font-size:13px;color:var(--tx3);font-weight:500}
+.crumb b{color:var(--tx)}
+.topbar .spacer{flex:1}
+.searchbox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 13px;font-size:13px;color:var(--tx3);width:230px}
+.searchbox input{border:none;outline:none;font-family:inherit;font-size:13px;width:100%;background:none;color:var(--tx)}
+.pill-xp{display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:20px;padding:6px 13px;font-size:12.5px;font-weight:600;font-family:var(--mono)}
+.pill-xp .d{color:var(--cyan)}
+.pill-fire{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--amber-d)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:11px 20px;border-radius:10px;font-weight:600;font-size:14px;transition:.15s;border:1px solid var(--ink)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(11,21,36,.22)}
+.btn.cyan{background:var(--cyan);color:#04231f;border-color:var(--cyan);box-shadow:0 2px 0 var(--cyan-d)}
+.btn.cyan:hover{box-shadow:0 6px 16px rgba(37,201,192,.4)}
+.btn.amber{background:var(--amber);color:#3a2606;border-color:var(--amber)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn.ghost:hover{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.btn.sm{padding:8px 14px;font-size:13px}
+.btn.lg{padding:14px 26px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- Home ---------- */
+.hero{background:linear-gradient(160deg,var(--ink) 0%,#13233d 60%,#183050 100%);color:#fff;border-radius:22px;padding:52px 48px;position:relative;overflow:hidden;margin-bottom:34px}
+.hero::after{content:"++";position:absolute;right:-20px;bottom:-70px;font-family:var(--mono);font-weight:700;font-size:340px;color:rgba(37,201,192,.07);line-height:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--cyan);background:rgba(37,201,192,.12);border:1px solid rgba(37,201,192,.3);padding:6px 13px;border-radius:20px;margin-bottom:20px}
+.hero h1{font-family:var(--disp);font-size:44px;font-weight:700;line-height:1.08;letter-spacing:-.02em;max-width:640px;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero p{font-size:16.5px;color:#B9C8DC;max-width:520px;margin-bottom:26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:30px;margin-top:34px;position:relative;z-index:2}
+.hero-stats .hs b{font-family:var(--mono);font-size:26px;font-weight:700;color:#fff;display:block}
+.hero-stats .hs span{font-size:12px;color:#8CA0BB;text-transform:uppercase;letter-spacing:.08em}
+
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:44px 0 20px}
+.sec-head h2{font-family:var(--disp);font-size:25px;font-weight:700;letter-spacing:-.01em}
+.sec-head .n{font-family:var(--mono);font-size:13px;color:var(--cyan-d);font-weight:600}
+.sec-head .line{flex:1;height:1px;background:var(--line)}
+
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px;position:relative}
+.how-card .step{position:absolute;top:20px;right:22px;font-family:var(--mono);font-size:13px;color:var(--tx3);font-weight:600}
+.how-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.how-card h3{font-family:var(--disp);font-size:17px;font-weight:600;margin-bottom:7px}
+.how-card p{font-size:13.5px;color:var(--tx2)}
+
+.parts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.part-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.18s;cursor:pointer;position:relative;overflow:hidden}
+.part-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(11,21,36,.1);border-color:var(--cyan)}
+.part-card .pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.part-num{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;padding:4px 10px;border-radius:7px}
+.diff{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em}
+.diff.beg{background:#E5F6F0;color:#127a58} .diff.int{background:#FEF1DC;color:#a8701a} .diff.adv{background:#F3E8FE;color:#6d28d9}
+.part-card h3{font-family:var(--disp);font-size:20px;font-weight:700;margin-bottom:4px}
+.part-card .rng{font-family:var(--mono);font-size:12px;color:var(--tx3);margin-bottom:14px}
+.part-card p{font-size:13.5px;color:var(--tx2);margin-bottom:16px;min-height:38px}
+.pc-meta{display:flex;gap:16px;font-size:12px;color:var(--tx2);margin-bottom:14px}
+.pc-meta b{color:var(--tx);font-family:var(--mono)}
+.pbar{height:7px;background:var(--paper2);border-radius:10px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--cyan-d));border-radius:10px;transition:width .5s}
+.pc-prog{display:flex;justify-content:space-between;font-size:11.5px;color:var(--tx3);margin-top:7px;font-family:var(--mono)}
+
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feat-chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.feat-chip .fi{font-size:22px;margin-bottom:8px}
+.feat-chip span{font-size:12.5px;font-weight:500;color:var(--tx2);display:block}
+
+/* ---------- Course map ---------- */
+.map-part{margin-bottom:30px}
+.map-part-head{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--ink);color:#fff;border-radius:14px 14px 0 0;cursor:pointer}
+.map-part-head .pn{font-family:var(--mono);font-weight:700;font-size:13px;color:#04231f;background:var(--cyan);padding:4px 9px;border-radius:6px}
+.map-part-head h3{font-family:var(--disp);font-size:18px;font-weight:600;flex:1}
+.map-part-head .mp-prog{font-family:var(--mono);font-size:12px;color:#9DB0C7}
+.map-part-head .chev{transition:.2s;font-size:13px;color:#9DB0C7}
+.map-part.closed .chev{transform:rotate(-90deg)}
+.map-part.closed .ch-list{display:none}
+.ch-list{border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;overflow:hidden}
+.ch-row{display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line);cursor:pointer;transition:.13s}
+.ch-row:last-child{border-bottom:none}
+.ch-row:hover{background:var(--paper2)}
+.ch-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;display:grid;place-items:center;font-size:12px;color:#fff;font-weight:700}
+.ch-check.done{background:var(--green);border-color:var(--green)}
+.ch-check.prog{border-color:var(--amber);color:var(--amber)}
+.ch-num{font-family:var(--mono);font-size:12px;color:var(--tx3);width:26px}
+.ch-info{flex:1;min-width:0}
+.ch-info h4{font-size:14.5px;font-weight:600;margin-bottom:1px}
+.ch-info p{font-size:12px;color:var(--tx3)}
+.ch-meta{display:flex;gap:12px;font-size:11px;color:var(--tx3);font-family:var(--mono);flex-shrink:0}
+.ch-meta span{display:flex;align-items:center;gap:3px}
+.ch-lock{color:var(--tx3);font-size:14px}
+
+/* ---------- Lesson page ---------- */
+.lesson-head{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:18px}
+.lh-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px;color:var(--tx3);font-family:var(--mono)}
+.lh-top .sep{color:var(--line)}
+.lesson-head h1{font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+.lh-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.type-badge{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:.05em}
+.tb-learn{background:#E3F0FF;color:#1d5fc4} .tb-code{background:#E5F7F0;color:#0f8a63}
+.tb-quiz{background:#FBECD8;color:#a8701a} .tb-chal{background:#F0E7FE;color:#6d28d9}
+.tb-proj{background:#FCE4E4;color:#c23c3c}
+.stars{color:var(--amber);font-size:13px;letter-spacing:2px}
+.stars .off{color:var(--line)}
+.dur{font-size:12px;color:var(--tx3);font-family:var(--mono)}
+
+.tabs{display:flex;gap:4px;background:var(--paper2);padding:5px;border-radius:12px;margin-bottom:18px;border:1px solid var(--line)}
+.tab{flex:1;padding:11px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--tx2);display:flex;align-items:center;justify-content:center;gap:7px;transition:.14s}
+.tab:hover{color:var(--tx)}
+.tab.on{background:#fff;color:var(--tx);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.tab .tc{width:20px;height:20px;border-radius:50%;background:var(--line);color:#fff;font-size:10px;display:grid;place-items:center;font-weight:700}
+.tab.on .tc{background:var(--cyan);color:#04231f}
+.tab .done-dot{color:var(--green);font-size:13px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 34px;min-height:340px}
+
+/* LEARN screens */
+.screen-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.screen-dots{display:flex;gap:6px}
+.sdot{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.2s}
+.sdot.on{background:var(--cyan);width:24px;border-radius:5px}
+.sdot.seen{background:var(--cyan-d)}
+.screen-count{font-family:var(--mono);font-size:12px;color:var(--tx3)}
+.learn-body h2{font-family:var(--disp);font-size:22px;font-weight:700;margin-bottom:14px;letter-spacing:-.01em}
+.learn-body p{font-size:15.5px;color:var(--tx);margin-bottom:14px;line-height:1.65}
+.learn-body p.lead{font-size:16.5px}
+.learn-body ul{margin:0 0 16px 22px}
+.learn-body li{font-size:15px;margin-bottom:7px;color:var(--tx)}
+.kw{background:#FEF3D8;color:#96650f;padding:1px 6px;border-radius:4px;font-weight:600;font-family:var(--mono);font-size:.92em}
+.callout{border-radius:12px;padding:16px 18px;margin:16px 0;font-size:14px;line-height:1.6}
+.callout .cl-h{font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.co-concept{background:#EEF4FF;border:1px solid #D3E2FB} .co-concept .cl-h{color:#1d5fc4}
+.co-warn{background:#FFF9EC;border:1px solid #F5E3B8} .co-warn .cl-h{color:#a8701a}
+.co-good{background:#EFFAF3;border:1px solid #CBEBD8} .co-good .cl-h{color:#0f8a63}
+.co-analogy{background:#F6F1FD;border:1px solid #E4D4FA} .co-analogy .cl-h{color:#6d28d9}
+.callout code{font-family:var(--mono);font-size:.9em;background:rgba(0,0,0,.05);padding:1px 5px;border-radius:4px}
+
+/* CODE editor */
+.code-wrap{border-radius:13px;overflow:hidden;border:1px solid var(--line-d);margin-bottom:16px}
+.code-top{background:#0A1424;padding:10px 15px;display:flex;align-items:center;gap:9px}
+.dots{display:flex;gap:6px} .dots i{width:11px;height:11px;border-radius:50%}
+.dots i:nth-child(1){background:#ff5f57} .dots i:nth-child(2){background:#febc2e} .dots i:nth-child(3){background:#28c840}
+.code-file{font-family:var(--mono);font-size:12px;color:#7E93AC;margin-left:6px}
+.code-actions{margin-left:auto;display:flex;gap:8px}
+.mini-btn{font-family:var(--mono);font-size:11.5px;color:#9DB0C7;background:#16273f;border:1px solid #22344F;padding:5px 11px;border-radius:7px;transition:.13s}
+.mini-btn:hover{color:#fff;background:#1d3350}
+.mini-btn.run{background:var(--cyan);color:#04231f;border-color:var(--cyan);font-weight:700}
+.editor{background:#0C1626;color:#D6E0EE;font-family:var(--mono);font-size:13.5px;line-height:1.7;padding:16px 18px;white-space:pre;overflow-x:auto;tab-size:4;outline:none;border:none;width:100%;min-height:220px;resize:vertical}
+.editor:focus{background:#0A1424}
+.output{background:#050C16;border-top:1px solid #22344F;padding:14px 18px;font-family:var(--mono);font-size:13px;color:#8BE9C0;white-space:pre-wrap;min-height:52px;max-height:200px;overflow-y:auto}
+.output .out-label{color:#556B85;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;display:block}
+.output .err{color:#ff8c8c}
+.output .sys{color:#556B85}
+.predict{background:#FFF9EC;border:1px solid #F5E3B8;border-radius:11px;padding:14px 16px;margin-bottom:14px;font-size:13.5px}
+.predict b{color:#a8701a}
+
+/* QUIZ */
+.quiz-q{margin-bottom:8px}
+.quiz-prog{font-family:var(--mono);font-size:12px;color:var(--tx3);margin-bottom:14px}
+.quiz-q h3{font-family:var(--disp);font-size:19px;font-weight:600;margin-bottom:18px;line-height:1.4}
+.quiz-q h3 code{font-family:var(--mono);font-size:.85em;background:var(--paper2);padding:2px 7px;border-radius:5px}
+.opt{display:flex;align-items:center;gap:13px;padding:15px 18px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:.13s;font-size:14.5px}
+.opt:hover{border-color:var(--cyan);background:#F7FCFC}
+.opt .letter{width:28px;height:28px;border-radius:8px;background:var(--paper2);display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;color:var(--tx2);flex-shrink:0}
+.opt.correct{border-color:var(--green);background:#EFFAF3}
+.opt.correct .letter{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:#FDECEC}
+.opt.wrong .letter{background:var(--red);color:#fff}
+.opt.disabled{cursor:default;pointer-events:none}
+.opt .mark{margin-left:auto;font-size:17px;font-weight:700}
+.explain{background:#EEF4FF;border:1px solid #D3E2FB;border-radius:11px;padding:14px 16px;margin:6px 0 16px;font-size:13.5px;color:#1d3a6b}
+.explain b{color:#1d5fc4}
+.quiz-result{text-align:center;padding:20px 0}
+.quiz-result .score-ring{width:110px;height:110px;margin:0 auto 18px;position:relative}
+.quiz-result h3{font-family:var(--disp);font-size:24px;margin-bottom:8px}
+.quiz-result p{color:var(--tx2);margin-bottom:20px}
+
+/* CHALLENGE */
+.chal-tier{display:flex;gap:8px;margin-bottom:18px}
+.tier-btn{flex:1;padding:12px;border-radius:11px;border:1.5px solid var(--line);font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.13s;color:var(--tx2)}
+.tier-btn:hover{border-color:var(--tx3)}
+.tier-btn.on{color:#fff}
+.tier-btn.on.bronze{background:var(--bronze);border-color:var(--bronze)}
+.tier-btn.on.silver{background:var(--silver);border-color:var(--silver)}
+.tier-btn.on.gold{background:var(--gold);border-color:var(--gold);color:#3a2606}
+.tier-btn .medal{font-size:15px}
+.tier-btn .xp{font-family:var(--mono);font-size:11px;opacity:.8}
+.chal-spec{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.chal-spec h4{font-family:var(--disp);font-size:16px;margin-bottom:8px}
+.chal-spec p{font-size:14px;color:var(--tx);margin-bottom:8px}
+.chal-spec ul{margin:8px 0 0 20px} .chal-spec li{font-size:13.5px;margin-bottom:5px}
+.test-case{font-family:var(--mono);font-size:12.5px;background:#0C1626;color:#D6E0EE;padding:12px 15px;border-radius:9px;margin-top:10px}
+.test-case .tc-in{color:#8BE9C0} .test-case .tc-out{color:#F5D98B}
+.chal-result{border-radius:12px;padding:16px 18px;margin-top:14px;font-size:14px;display:none}
+.chal-result.pass{background:#EFFAF3;border:1px solid #CBEBD8;color:#0f7a54;display:block}
+.chal-result.fail{background:#FDECEC;border:1px solid #F5CACA;color:#c23c3c;display:block}
+.chal-result h4{font-family:var(--disp);font-size:16px;margin-bottom:6px}
+.test-row{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;margin-top:6px}
+.hint-box{background:#FFF9EC;border:1px solid #F5E3B8;border-radius:11px;padding:14px 16px;margin-top:12px;font-size:13.5px;display:none}
+.hint-box.show{display:block}
+
+/* lesson footer nav */
+.lesson-foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:8px}
+
+/* confetti + toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:14px 24px;border-radius:12px;font-weight:600;font-size:14px;z-index:100;box-shadow:0 12px 40px rgba(0,0,0,.3);transition:.35s cubic-bezier(.2,.9,.3,1.2);display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast .xp-badge{background:var(--cyan);color:#04231f;font-family:var(--mono);font-weight:700;padding:2px 9px;border-radius:20px;font-size:12px}
+
+/* profile */
+.prof-head{display:flex;align-items:center;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.avatar{width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-family:var(--disp);font-size:28px;font-weight:700;color:#fff}
+.prof-head h2{font-family:var(--disp);font-size:23px;font-weight:700}
+.prof-head p{color:var(--tx3);font-size:13.5px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.stat-card .sv{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--tx)}
+.stat-card .sl{font-size:12px;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.stat-card.c1 .sv{color:var(--cyan-d)} .stat-card.c2 .sv{color:var(--amber-d)}
+.stat-card.c3 .sv{color:var(--violet)} .stat-card.c4 .sv{color:var(--green)}
+.badge-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 10px;text-align:center;opacity:.4;filter:grayscale(1);transition:.2s}
+.badge.earned{opacity:1;filter:none;border-color:var(--amber)}
+.badge .bi{font-size:28px;margin-bottom:6px}
+.badge .bn{font-size:11px;font-weight:600;color:var(--tx2);line-height:1.25}
+.map60{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:6px}
+.m60{aspect-ratio:1;border-radius:5px;background:var(--paper2);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:9px;color:var(--tx3);cursor:pointer;transition:.12s}
+.m60:hover{transform:scale(1.12);z-index:2}
+.m60.done{background:var(--green);color:#fff;border-color:var(--green)}
+.m60.prog{background:var(--amber);color:#3a2606;border-color:var(--amber)}
+
+/* reference + generic */
+.ref-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ref-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px 20px;cursor:pointer;transition:.14s}
+.ref-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.ref-card .rc-code{font-family:var(--mono);font-size:11px;color:var(--cyan-d);font-weight:600}
+.ref-card h4{font-family:var(--disp);font-size:15px;margin:5px 0 4px}
+.ref-card p{font-size:12.5px;color:var(--tx3)}
+.empty-state{text-align:center;padding:60px 20px;color:var(--tx3)}
+.empty-state .es-ic{font-size:46px;margin-bottom:14px;opacity:.5}
+.empty-state h3{font-family:var(--disp);font-size:20px;color:var(--tx2);margin-bottom:8px}
+table.ref-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}
+table.ref-table th{background:var(--ink);color:#fff;padding:10px 14px;text-align:left;font-size:12px;font-weight:600}
+table.ref-table th:first-child{border-radius:9px 0 0 0} table.ref-table th:last-child{border-radius:0 9px 0 0}
+table.ref-table td{padding:10px 14px;border-bottom:1px solid var(--line)}
+table.ref-table td:first-child{font-family:var(--mono);color:var(--cyan-d);font-weight:600}
+table.ref-table tr:nth-child(even) td{background:var(--paper2)}
+
+.section-hidden{display:none}
+@media(max-width:920px){
+  .rail{position:fixed;left:-260px;z-index:60;transition:.25s} .rail.open{left:0}
+  .wrap{padding:24px 20px 80px} .topbar{padding:0 20px}
+  .how,.parts-grid,.feat-grid,.ref-grid,.stat-grid{grid-template-columns:1fr}
+  .feat-grid,.stat-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:34px 26px} .hero h1{font-size:32px}
+  .badge-grid{grid-template-columns:repeat(3,1fr)}
+  .map60{grid-template-columns:repeat(8,1fr)}
+  .menu-btn{display:grid!important}
+}
+.menu-btn{display:none;width:38px;height:38px;border-radius:9px;background:var(--ink);color:#fff;place-items:center;font-size:18px}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside class="rail" id="rail">
+    <div class="rail-brand">
+      <div class="logo-mark">++</div>
+      <div class="brand-txt">C++ Zero<br>to Pro<span>The full journey</span></div>
+    </div>
+    <div class="rail-stats">
+      <div class="rstat xp"><b id="railXp">0</b><span>XP</span></div>
+      <div class="rstat fire"><b id="railStreak">0</b><span>streak</span></div>
+      <div class="rstat"><b id="railDone">0</b><span>chapters</span></div>
+    </div>
+    <nav class="rail-nav" id="railNav">
+      <a class="rail-link" data-route="home"><span class="ic">◆</span> Home</a>
+      <a class="rail-link" data-route="learn"><span class="ic">▤</span> Course Map</a>
+      <a class="rail-link" data-route="challenges"><span class="ic">◈</span> Challenges</a>
+      <a class="rail-link" data-route="quizzes"><span class="ic">◉</span> Quizzes</a>
+      <a class="rail-link" data-route="playground"><span class="ic">▷</span> Playground</a>
+      <a class="rail-link" data-route="reference"><span class="ic">≡</span> Reference</a>
+      <div class="rail-sec">Your progress</div>
+      <a class="rail-link" data-route="profile"><span class="ic">◐</span> Profile</a>
+    </nav>
+    <div class="rail-foot">Built from the 60-chapter book.<br>Progress saves in this browser.</div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <button class="menu-btn" onclick="document.getElementById('rail').classList.toggle('open')">☰</button>
+      <div class="crumb" id="crumb"><b>Home</b></div>
+      <div class="spacer"></div>
+      <div class="searchbox"><span>⌕</span><input id="search" placeholder="Search lessons, topics…" onkeydown="if(event.key==='Enter')doSearch(this.value)"></div>
+      <div class="pill-fire">🔥 <span id="topStreak">0</span></div>
+      <div class="pill-xp"><span class="d">◆</span> <span id="topXp">0</span> XP</div>
+    </div>
+    <div class="wrap" id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============================================================
+   COURSE STRUCTURE — all 6 Parts, 60 chapters
+   ============================================================ */
+const PARTS=[
+ {n:1,title:"Foundations",range:"Chapters 1–10",diff:"beg",color:"#22B07D",
+  desc:"From zero. What a program is, setting up your tools, and the core building blocks: variables, conditions, loops, functions, strings, vectors.",
+  hrs:"15–20h",chapters:[1,2,3,4,5,6,7,8,9,10]},
+ {n:2,title:"Core C++",range:"Chapters 11–20",diff:"beg",color:"#3B82F6",
+  desc:"The heart of the language: references, pointers, classes and objects, constructors, inheritance, polymorphism, exceptions, and files.",
+  hrs:"20–25h",chapters:[11,12,13,14,15,16,17,18,19,20]},
+ {n:3,title:"Standard Library",range:"Chapters 21–30",diff:"int",color:"#8B5CF6",
+  desc:"Use C++ like a professional: containers, iterators, algorithms, lambdas, std::function, and templates — the working toolbox.",
+  hrs:"20–25h",chapters:[21,22,23,24,25,26,27,28,29,30]},
+ {n:4,title:"Professional Engineering",range:"Chapters 31–38",diff:"int",color:"#E8A33D",
+  desc:"Turn programs into software: multi-file projects, CMake, Git, unit testing, debugging, code quality, and documentation.",
+  hrs:"20–25h",chapters:[31,32,33,34,35,36,37,38]},
+ {n:5,title:"Modern C++",range:"Chapters 39–50",diff:"adv",color:"#25C9C0",
+  desc:"C++17 and C++20: move semantics, smart pointers, optional, variant, string_view, concepts, ranges, and coroutines.",
+  hrs:"25–30h",chapters:[39,40,41,42,43,44,45,46,47,48,49,50]},
+ {n:6,title:"Advanced C++",range:"Chapters 51–60",diff:"adv",color:"#E05252",
+  desc:"Expert territory: template metaprogramming, compile-time code, threads, atomics, performance, API design, and architecture.",
+  hrs:"30–35h",chapters:[51,52,53,54,55,56,57,58,59,60]}
+];
+
+const CH_TITLES={
+ 1:["What Is a Program?","From idea to running code"],
+ 2:["Setting Up Your Environment","MinGW, VS Code, first compile"],
+ 3:["Hello World in Depth","Every character explained"],
+ 4:["Variables and Data Types","int, double, char, bool, string"],
+ 5:["Input and Output","cin, getline, formatting"],
+ 6:["Conditions","if, else, switch, ternary"],
+ 7:["Loops","while, for, break, continue"],
+ 8:["Functions","Parameters, return, scope, overloading"],
+ 9:["Strings","Search, slice, transform text"],
+ 10:["Vectors","Dynamic arrays + Part 1 Capstone"],
+ 11:["References","Aliases and pass-by-reference"],
+ 12:["Pointers","Addresses, dereference, nullptr"],
+ 13:["Structs","Grouping related data"],
+ 14:["Classes and Objects","Encapsulation and methods"],
+ 15:["Constructors and Destructors","Object lifecycle and RAII"],
+ 16:["Encapsulation and const","Getters, setters, const correctness"],
+ 17:["Operator Overloading","+, ==, << for your types"],
+ 18:["Memory and RAII","Stack, heap, new/delete, smart pointers"],
+ 19:["Inheritance and Polymorphism","Virtual functions, abstract classes"],
+ 20:["Exceptions and File I/O","try/catch + Part 2 Capstone"],
+ 21:["The Standard Library","Headers and cppreference"],
+ 22:["Sequential Containers","vector, array, deque, list"],
+ 23:["Associative Containers","map and set"],
+ 24:["Unordered Containers","Hash-based fast lookup"],
+ 25:["Iterators","Navigating any container"],
+ 26:["Algorithms","sort, find, transform, accumulate"],
+ 27:["Lambdas","Inline anonymous functions"],
+ 28:["std::function","Storing any callable"],
+ 29:["Templates","Write once, use for any type"],
+ 30:["Part 3 Capstone","Book Library System"],
+ 31:["Multi-File Projects","Headers, sources, linking"],
+ 32:["CMake","Professional build system"],
+ 33:["Git and GitHub","Version control"],
+ 34:["Unit Testing","Prove your code works with Catch2"],
+ 35:["Debugging","GDB, sanitizers, systematic fixing"],
+ 36:["Code Quality","Style, clang-format, Core Guidelines"],
+ 37:["Documentation","README, Doxygen, comments"],
+ 38:["Part 4 Capstone","Personal Finance Tracker"],
+ 39:["Type Deduction","auto and decltype"],
+ 40:["Move Semantics","std::move and Rule of Five"],
+ 41:["Perfect Forwarding","Forwarding references"],
+ 42:["Smart Pointers Deep","unique, shared, weak"],
+ 43:["Lambdas Deep","Captures and closures"],
+ 44:["std::optional","Values that might not exist"],
+ 45:["std::variant and any","Type-safe unions"],
+ 46:["string_view and span","Non-owning views"],
+ 47:["C++17 Features","Structured bindings, filesystem"],
+ 48:["C++20 Concepts","Constraining templates"],
+ 49:["C++20 Ranges","Lazy data pipelines"],
+ 50:["Coroutines","Generators + Part 5 Capstone"],
+ 51:["Templates in Depth","Specialisation, type traits, SFINAE"],
+ 52:["Compile-Time Programming","constexpr, consteval"],
+ 53:["Threads","std::thread and data races"],
+ 54:["Synchronisation","Mutexes and condition variables"],
+ 55:["Atomics","Lock-free and memory model"],
+ 56:["Thread Pools","future, async, parallel"],
+ 57:["Performance","Cache, profiling, benchmarking"],
+ 58:["API Design","Strong types and PIMPL"],
+ 59:["Architecture","Layers, SOLID, dependency injection"],
+ 60:["Final Project","Multi-Threaded Data Engine"]
+};
+
+function partOf(ch){return PARTS.find(p=>p.chapters.includes(ch));}
+/* ============================================================
+   LESSON CONTENT — full for Ch 1–5, template for the rest.
+   Each chapter: {learn:[screens], code:[examples], quiz:[Q], chal:{bronze,silver,gold}}
+   ============================================================ */
+const CONTENT={
+1:{
+ story:"A carpenter does not forge every nail from raw iron. In the same way, a programmer does not command the machine directly — they write instructions in a language the machine can be taught to understand. That translation, from human idea to running program, is where our journey begins.",
+ navigator:["What a computer program actually is","Source code and the compiler","The compile-then-run cycle","Why C++ matters and where it leads"],
+ learn:[
+  {h:"What is a program?",b:[
+    {t:'p',x:"A <b>program</b> is a set of precise instructions that tells a computer exactly what to do, step by step. The computer follows them blindly and literally — it does exactly what you write, not what you meant."},
+    {t:'analogy',h:"Think of a recipe",x:"A recipe is a program for a cook. \"Add 2 eggs. Whisk for 30 seconds. Bake at 180°C.\" Each line is an instruction, in order. A computer program is the same idea, written in a language the computer understands."},
+    {t:'p',x:"Because the computer is literal, a tiny mistake — a missing step, a wrong number — changes the result completely. Precision is the whole game."}
+  ]},
+  {h:"Source code and the compiler",b:[
+    {t:'p',x:"The instructions you write are called <span class='kw'>source code</span>. You write source code in a text editor, in a programming language — for us, that language is C++."},
+    {t:'p',x:"But the computer's processor does not understand C++ directly. It only understands <b>machine code</b> — raw binary instructions. So we need a translator."},
+    {t:'concept',h:"The compiler",x:"A <span class='kw'>compiler</span> is a program that translates your C++ source code into machine code the computer can run. You write C++; the compiler produces an executable."}
+  ]},
+  {h:"The compile-then-run cycle",b:[
+    {t:'p',x:"Every C++ program you ever write follows the same three-step rhythm:"},
+    {t:'ul',x:["<b>Write</b> — type your source code into a <code>.cpp</code> file","<b>Compile</b> — the compiler turns it into an executable program","<b>Run</b> — you execute the program and see the result"]},
+    {t:'p',x:"When you change the code, you compile again, then run again. Write, compile, run — that loop is the heartbeat of programming."},
+    {t:'good',h:"Errors are normal",x:"If the compiler finds a mistake, it refuses to build and shows an error message. This is helpful, not hostile — it catches problems before the program ever runs. You will read a great many error messages. That is not failure; that is the process."}
+  ]},
+  {h:"Why C++ and where it leads",b:[
+    {t:'p',x:"C++ is one of the most powerful and widely used languages in the world. It runs games, browsers, operating systems, banking systems, spacecraft software, and the high-performance heart of countless applications."},
+    {t:'p',x:"Learning C++ well opens doors to careers as a <b>software engineer, game developer, embedded systems engineer, systems programmer, quantitative developer</b>, and many more. It is demanding — and that difficulty is exactly why the skill is valued."},
+    {t:'concept',h:"The promise of this course",x:"By the end of these 60 chapters you will go from writing your first line to building multi-threaded, well-architected, professional C++ software. It starts with the next line of code."}
+  ]}
+ ],
+ code:[
+  {title:"Hello World — your first program",file:"hello.cpp",
+   code:'#include <iostream>\n\nint main() {\n    std::cout << "Hello, World!" << std::endl;\n    return 0;\n}',
+   out:"Hello, World!",
+   note:"This is the traditional first program in every language. It prints one line of text. Every part of it is explained fully in Chapter 3 — for now, just run it and watch it work.",
+   predict:"Before you run it: what single line of text do you think this program will print?"},
+  {title:"A little bit of arithmetic",file:"add.cpp",
+   code:'#include <iostream>\n\nint main() {\n    std::cout << "5 + 3 = " << 5 + 3 << std::endl;\n    std::cout << "10 - 4 = " << 10 - 4 << std::endl;\n    return 0;\n}',
+   out:"5 + 3 = 8\n10 - 4 = 6",
+   note:"The computer does the arithmetic for you. Try changing the numbers, then run it again — this is the write-compile-run loop in action."}
+ ],
+ quiz:[
+  {q:"What is a computer program?",opts:["A set of precise instructions telling a computer what to do","A type of computer hardware","A single button on the keyboard","A brand of computer"],a:0,e:"A program is a sequence of precise instructions the computer follows exactly."},
+  {q:"What does a compiler do?",opts:["Runs the computer's fan","Translates source code into machine code","Connects to the internet","Stores your files"],a:1,e:"The compiler translates human-written C++ source code into machine code the processor can run."},
+  {q:"What is <code>source code</code>?",opts:["The electricity source","The instructions a programmer writes in a language like C++","The compiled executable","A type of error"],a:1,e:"Source code is the human-readable instructions you write, before compilation."},
+  {q:"What are the three steps of the basic C++ cycle?",opts:["Draw, paint, frame","Write, compile, run","Buy, install, delete","Read, sleep, repeat"],a:1,e:"Write the code, compile it into an executable, then run it. Repeat after every change."},
+  {q:"When the compiler finds a mistake, it:",opts:["Deletes your file","Fixes it silently","Refuses to build and shows an error message","Runs the program anyway"],a:2,e:"The compiler reports errors and stops — catching problems before the program runs. This is helpful feedback."}
+ ],
+ chal:{
+  bronze:{spec:"Change the Hello World program so that instead of printing <b>Hello, World!</b> it prints your own name, like <b>Hello, Sadiq!</b>",
+   starter:'#include <iostream>\n\nint main() {\n    std::cout << "Hello, World!" << std::endl;\n    return 0;\n}',
+   check:(c)=>{const has=/std::cout\s*<<\s*"[^"]*Hello[^"]*!?"/i.test(c)&&!/Hello,\s*World/i.test(c);return has;},
+   hint:["You only need to change the text inside the quotation marks.","Replace World with your name, but keep the quotes and the rest of the line the same.","Try: std::cout << \"Hello, Sadiq!\" << std::endl;"],
+   test:'Input: (none) → Output should greet you by name, not "World"'},
+  silver:{spec:"Print <b>three</b> separate lines of output about yourself: your name, your favourite subject, and one goal. Use three separate <code>cout</code> statements.",
+   starter:'#include <iostream>\n\nint main() {\n    // Add three cout lines here\n    \n    return 0;\n}',
+   check:(c)=>{const n=(c.match(/std::cout\s*<</g)||[]).length;return n>=3;},
+   hint:["Each line of output needs its own std::cout statement.","End each line with << std::endl; so they print on separate lines.","You need at least three lines that start with std::cout <<"],
+   test:'Output should contain 3 separate printed lines'},
+  gold:{spec:"Print a small ASCII-art pattern — for example a triangle of stars — using several <code>cout</code> statements. It should be at least 3 lines tall.",
+   starter:'#include <iostream>\n\nint main() {\n    std::cout << "*" << std::endl;\n    // build the rest of the triangle\n    return 0;\n}',
+   check:(c)=>{const n=(c.match(/std::cout\s*<</g)||[]).length;const stars=(c.match(/\*/g)||[]).length;return n>=3&&stars>=6;},
+   hint:["Each row of the triangle is its own cout line.","Row 1 has one star, row 2 has two, row 3 has three...","Put more * characters inside the quotes on each successive line."],
+   test:'Output should be a multi-line star pattern (3+ rows)'}
+ }
+},
+2:{
+ story:"A craftsperson's first task is not to build — it is to set up the workshop. Sharp tools, laid out and ready, make everything that follows possible. Setting up your C++ environment is that workshop. Do it once, carefully, and every chapter after this becomes easier.",
+ navigator:["What MinGW-w64 and VS Code are","Installing the compiler","Installing the editor","Your first real compile command","Fixing the common setup errors"],
+ learn:[
+  {h:"Your three tools",b:[
+    {t:'p',x:"To write and run C++ on Windows you need three things working together:"},
+    {t:'ul',x:["<b>A compiler</b> — MinGW-w64 provides the <code>g++</code> compiler that turns C++ into programs","<b>An editor</b> — VS Code, where you write and organise your code","<b>A terminal</b> — where you type the command to compile and run"]},
+    {t:'concept',h:"Why these tools",x:"They are free, professional-grade, and used by real developers worldwide. What you learn here transfers directly to industry work."}
+  ]},
+  {h:"Installing the compiler",b:[
+    {t:'p',x:"MinGW-w64 brings the GCC compiler to Windows. The simplest route is the MSYS2 installer, which manages the toolchain for you."},
+    {t:'ul',x:["Download MSYS2 from <b>msys2.org</b> and run the installer","Open the MSYS2 terminal and install the toolchain","Add the compiler's <code>bin</code> folder to your Windows PATH so <code>g++</code> works everywhere"]},
+    {t:'good',h:"Verify it worked",x:"Open a fresh terminal and type <code>g++ --version</code>. If you see version information, the compiler is installed and ready."}
+  ]},
+  {h:"Installing the editor",b:[
+    {t:'p',x:"VS Code is a free, fast, and powerful editor from Microsoft."},
+    {t:'ul',x:["Download from <b>code.visualstudio.com</b> and install","Open the Extensions panel and install the <b>C/C++</b> extension by Microsoft","Optionally install <b>Code Runner</b> for one-click running"]},
+    {t:'p',x:"VS Code will now give you syntax highlighting, error underlining, and autocomplete for C++."}
+  ]},
+  {h:"Your first compile command",b:[
+    {t:'p',x:"Once your tools are ready, compiling is one line in the terminal:"},
+    {t:'code',x:"g++ -std=c++17 -Wall -Wextra hello.cpp -o hello.exe"},
+    {t:'ul',x:["<code>-std=c++17</code> — use the C++17 standard","<code>-Wall -Wextra</code> — turn on helpful warnings","<code>hello.cpp</code> — your source file","<code>-o hello.exe</code> — name the output program"]},
+    {t:'p',x:"Then run it with <code>./hello.exe</code>. Always compile with warnings on — they catch mistakes early."}
+  ]},
+  {h:"Common setup errors",b:[
+    {t:'warn',h:"'g++ is not recognised'",x:"The compiler's folder is not on your PATH. Re-check the PATH step and open a brand-new terminal window afterwards."},
+    {t:'warn',h:"Wrong C++ version errors",x:"If features do not compile, you may have left off <code>-std=c++17</code>. Always include it."},
+    {t:'good',h:"When in doubt, restart the terminal",x:"PATH changes only take effect in terminals opened after the change. A fresh terminal fixes many first-day problems."}
+  ]}
+ ],
+ code:[
+  {title:"The program you will compile",file:"hello.cpp",
+   code:'#include <iostream>\n\nint main() {\n    std::cout << "My tools work!" << std::endl;\n    return 0;\n}',
+   out:"My tools work!",
+   note:"Once your environment is set up, save this as hello.cpp and compile it with the command from the lesson. Seeing this output means everything is working."},
+  {title:"Compiling with warnings on",file:"terminal",
+   code:'// In your terminal, not in a .cpp file:\n\ng++ -std=c++17 -Wall -Wextra hello.cpp -o hello.exe\n./hello.exe',
+   out:"My tools work!",
+   note:"This shows the two commands: one to compile, one to run. The -Wall -Wextra flags ask the compiler to warn you about suspicious code."}
+ ],
+ quiz:[
+  {q:"Which tool translates your C++ code into a runnable program?",opts:["VS Code","The MinGW-w64 g++ compiler","The Windows terminal","MSYS2 only"],a:1,e:"g++ (from MinGW-w64) is the compiler. VS Code is the editor; the terminal is where you run the compile command."},
+  {q:"What does the flag <code>-std=c++17</code> do?",opts:["Names the output file","Tells the compiler to use the C++17 standard","Turns off warnings","Runs the program"],a:1,e:"-std=c++17 selects the C++17 language standard."},
+  {q:"What do <code>-Wall -Wextra</code> enable?",opts:["Faster compilation","Helpful compiler warnings","Automatic bug fixing","A graphical interface"],a:1,e:"They turn on warnings that catch suspicious code before it becomes a bug."},
+  {q:"You type <code>g++ --version</code> and see version info. This means:",opts:["Your program has a bug","The compiler is installed and reachable","VS Code is broken","You need to restart Windows"],a:1,e:"Seeing version output confirms g++ is installed and on your PATH."},
+  {q:"After changing your PATH, why open a new terminal?",opts:["To save memory","PATH changes only apply to terminals opened afterwards","To delete old files","It is not necessary"],a:1,e:"Existing terminals keep the old PATH; a fresh terminal picks up the change."}
+ ],
+ chal:{
+  bronze:{spec:"Write the full compile command that builds <code>program.cpp</code> into <code>program.exe</code> using the C++17 standard. Type it as your answer.",
+   starter:'g++ ',
+   check:(c)=>/g\+\+/.test(c)&&/-std=c\+\+17/.test(c)&&/program\.cpp/.test(c)&&/-o\s+program\.exe/.test(c),
+   hint:["Start with g++ and include -std=c++17.","You need the source file program.cpp and -o to name the output.","g++ -std=c++17 program.cpp -o program.exe"],
+   test:'Should be a valid g++ command with -std=c++17, program.cpp, and -o program.exe'},
+  silver:{spec:"Write the compile command for <code>main.cpp</code> → <code>main.exe</code> that ALSO turns on warnings with <code>-Wall</code> and <code>-Wextra</code>.",
+   starter:'g++ ',
+   check:(c)=>/g\+\+/.test(c)&&/-Wall/.test(c)&&/-Wextra/.test(c)&&/main\.cpp/.test(c)&&/-o\s+main\.exe/.test(c),
+   hint:["Include both -Wall and -Wextra in the command.","Keep -std=c++17 as well for good practice.","g++ -std=c++17 -Wall -Wextra main.cpp -o main.exe"],
+   test:'Command must include -Wall, -Wextra, main.cpp, and -o main.exe'},
+  gold:{spec:"Write a short C++ program that prints <b>Setup complete</b>, then below it (as a comment) write the exact command you would use to compile and run it with warnings on.",
+   starter:'#include <iostream>\n\nint main() {\n    \n    return 0;\n}\n\n// compile command:',
+   check:(c)=>/std::cout\s*<<.*Setup complete/i.test(c)&&/g\+\+/.test(c)&&/-Wall/.test(c),
+   hint:["First make the program print Setup complete with std::cout.","Then in a // comment, write the g++ command.","Include -Wall in your compile command comment."],
+   test:'Program prints "Setup complete" and includes a g++ -Wall compile command in a comment'}
+ }
+}
+};
+/* Chapters 3+ get lightweight generated content so every chapter is navigable. */
+CONTENT[3]={
+ story:"You have run Hello World. Now we slow down and understand every single character of it. Nothing in this program is decoration — each piece has a job. By the end of this chapter, there will be no mystery left in the first program you ever ran.",
+ navigator:["#include and what it brings in","int main() — the entry point","std::cout and the << operator","std::endl versus \\n","return 0 and why it matters"],
+ learn:[
+  {h:"The #include line",b:[
+   {t:'p',x:"Every Hello World begins with <code>#include &lt;iostream&gt;</code>. This line tells the compiler to bring in the <span class='kw'>iostream</span> library — the part of C++ that handles input and output."},
+   {t:'concept',h:"Why we need it",x:"Without including iostream, the compiler would not know what <code>std::cout</code> means. The include gives us access to printing and reading."},
+   {t:'p',x:"The angle brackets <code>&lt; &gt;</code> tell the compiler this is a standard system library, not one of your own files."}
+  ]},
+  {h:"int main()",b:[
+   {t:'p',x:"<code>int main()</code> defines the <span class='kw'>main function</span> — the entry point where every C++ program begins running. When you run your program, the computer looks for main and starts there."},
+   {t:'p',x:"The <code>int</code> means main hands back an integer when it finishes. The curly braces <code>{ }</code> hold everything the program does."},
+   {t:'good',h:"Every program has exactly one main",x:"main is special. It is where execution starts, and there is exactly one per program."}
+  ]},
+  {h:"std::cout and <<",b:[
+   {t:'p',x:"<code>std::cout</code> is the <b>standard output stream</b> — it sends text to the screen. The <code>&lt;&lt;</code> is the <span class='kw'>stream insertion operator</span>: it pushes whatever is on its right into the output."},
+   {t:'code',x:'std::cout << "Hello, World!";'},
+   {t:'p',x:"You can chain them: <code>std::cout &lt;&lt; \"A\" &lt;&lt; \"B\";</code> prints AB. The <code>std::</code> prefix means cout comes from the standard library's namespace."}
+  ]},
+  {h:"std::endl versus \\n",b:[
+   {t:'p',x:"<code>std::endl</code> ends the current line — the next output starts fresh below. The character <code>\\n</code> does the same thing inside a string."},
+   {t:'concept',h:"A subtle difference",x:"<code>std::endl</code> also flushes the output buffer (forces it to appear immediately), while <code>\\n</code> just moves to a new line. For most beginner programs either works; \\n is slightly faster."}
+  ]},
+  {h:"return 0",b:[
+   {t:'p',x:"<code>return 0;</code> ends main and reports success to the operating system. Zero means \"everything went fine.\" A non-zero value would signal that something went wrong."},
+   {t:'good',h:"A habit worth keeping",x:"Always end main with return 0 unless you have a reason not to. It is the clear, conventional way to say the program succeeded."}
+  ]}
+ ],
+ code:[
+  {title:"Hello World, fully annotated",file:"hello.cpp",
+   code:'#include <iostream>   // brings in printing\n\nint main() {            // program starts here\n    std::cout << "Hello, World!" << std::endl;  // print + newline\n    return 0;           // success\n}',
+   out:"Hello, World!",
+   note:"Every line now has a purpose you understand. Read the comments alongside the code."},
+  {title:"Chaining output",file:"chain.cpp",
+   code:'#include <iostream>\n\nint main() {\n    std::cout << "One" << " " << "Two" << " " << "Three" << std::endl;\n    std::cout << "Numbers: " << 1 << 2 << 3 << std::endl;\n    return 0;\n}',
+   out:"One Two Three\nNumbers: 123",
+   note:"You can chain many << operators in one statement. Notice the numbers print with no spaces unless you add them."},
+  {title:"endl versus \\n",file:"newline.cpp",
+   code:'#include <iostream>\n\nint main() {\n    std::cout << "Line A" << std::endl;\n    std::cout << "Line B\\n";\n    std::cout << "Line C" << std::endl;\n    return 0;\n}',
+   out:"Line A\nLine B\nLine C",
+   note:"Both std::endl and \\n move to a new line. Here all three lines appear separately."}
+ ],
+ quiz:[
+  {q:"What does <code>#include &lt;iostream&gt;</code> do?",opts:["Runs the program","Brings in the input/output library","Prints Hello World","Ends the program"],a:1,e:"It includes iostream, giving access to std::cout and std::cin."},
+  {q:"Where does a C++ program begin running?",opts:["The first #include","The main function","The last line","A random function"],a:1,e:"Execution always starts in main()."},
+  {q:"What is the <code>&lt;&lt;</code> operator called with cout?",opts:["The comparison operator","The stream insertion operator","The addition operator","The include operator"],a:1,e:"With cout, << is the stream insertion operator — it sends data to output."},
+  {q:"What does <code>std::endl</code> do that <code>\\n</code> also does?",opts:["Deletes a line","Moves output to a new line","Adds a number","Ends the program"],a:1,e:"Both move to a new line; endl additionally flushes the buffer."},
+  {q:"What does <code>return 0;</code> at the end of main signal?",opts:["An error occurred","The program succeeded","Print zero","Restart the program"],a:1,e:"Returning 0 tells the operating system the program finished successfully."}
+ ],
+ chal:{
+  bronze:{spec:"Write a complete program that prints <b>I understand Hello World now</b> on its own line.",
+   starter:'#include <iostream>\n\nint main() {\n    \n    return 0;\n}',
+   check:(c)=>/#include\s*<iostream>/.test(c)&&/std::cout\s*<<.*understand Hello World/i.test(c)&&/return\s+0/.test(c),
+   hint:["You need the #include, a std::cout line, and return 0.","Put your text inside quotes after std::cout <<.","End the line with << std::endl;"],
+   test:'Output: I understand Hello World now'},
+  silver:{spec:"Print three lines using <b>one single</b> <code>std::cout</code> statement by chaining <code>\\n</code> inside it.",
+   starter:'#include <iostream>\n\nint main() {\n    std::cout << \n    return 0;\n}',
+   check:(c)=>{const n=(c.match(/std::cout\s*<</g)||[]).length;const nl=(c.match(/\\n/g)||[]).length;return n===1&&nl>=2;},
+   hint:["Use only one std::cout statement.","Put \\n between the pieces of text to break lines.","Example: std::cout << \"A\\nB\\nC\" << std::endl;"],
+   test:'One cout statement produces 3 lines using \\n'},
+  gold:{spec:"Print a labelled arithmetic result on one line, like <b>The sum of 12 and 8 is 20</b>, letting C++ compute the number for you (do not type 20 directly).",
+   starter:'#include <iostream>\n\nint main() {\n    \n    return 0;\n}',
+   check:(c)=>/std::cout\s*<<.*<<\s*\d+\s*\+\s*\d+/.test(c)&&!/is\s+20/.test(c.replace(/\d+\s*\+\s*\d+/,'')),
+   hint:["Chain text and a calculation: << \"...is \" << 12 + 8","Let C++ do the maths — put 12 + 8, not the answer.","std::cout << \"The sum of 12 and 8 is \" << 12 + 8 << std::endl;"],
+   test:'Output shows a computed sum, not a hardcoded number'}
+ }
+};
+
+CONTENT[4]={
+ story:"A program that cannot remember anything can barely do anything. Variables are the memory of your program — named boxes that hold values you can store, change, and use. This chapter gives your programs a memory.",
+ navigator:["What a variable is","int, double, char, bool","std::string for text","Naming rules and good habits"],
+ learn:[
+  {h:"What is a variable?",b:[
+   {t:'p',x:"A <span class='kw'>variable</span> is a named place in memory that stores a value. You give it a name, a type, and a value — then you can use and change it."},
+   {t:'analogy',h:"A labelled box",x:"Picture a box with a label on the front. The label is the variable's name; whatever you put inside is its value. You can look inside any time, or swap the contents."},
+   {t:'code',x:"int score = 10;   // a box named score, holding 10"}
+  ]},
+  {h:"The core number types",b:[
+   {t:'p',x:"Every variable has a <b>type</b> that decides what it can hold:"},
+   {t:'ul',x:["<code>int</code> — whole numbers: 5, -3, 1000","<code>double</code> — decimal numbers: 3.14, -0.5, 2.0","<code>char</code> — a single character: 'A', '?', '7'","<code>bool</code> — true or false"]},
+   {t:'concept',h:"Types matter",x:"An int cannot hold 3.14 — the decimal part is lost. Choosing the right type keeps your data correct."}
+  ]},
+  {h:"Storing text with std::string",b:[
+   {t:'p',x:"For text — words and sentences — use <code>std::string</code>. It can hold any amount of text."},
+   {t:'code',x:'std::string name = "Sadiq";\nstd::cout << "Hello, " << name;'},
+   {t:'good',h:"Strings need iostream and string",x:"To use std::string comfortably, include <code>&lt;string&gt;</code> as well as <code>&lt;iostream&gt;</code>."}
+  ]},
+  {h:"Naming rules and habits",b:[
+   {t:'ul',x:["Names can use letters, digits, and underscores","Names cannot start with a digit","Names are case-sensitive: <code>Score</code> and <code>score</code> differ","Choose clear names: <code>studentAge</code>, not <code>x</code>"]},
+   {t:'warn',h:"Avoid meaningless names",x:"A name like <code>a</code> or <code>tmp</code> tells the next reader nothing. Good names make code read like plain description."}
+  ]}
+ ],
+ code:[
+  {title:"All the basic types",file:"types.cpp",
+   code:'#include <iostream>\n#include <string>\n\nint main() {\n    int age = 25;\n    double price = 9.99;\n    char grade = \'A\';\n    bool passed = true;\n    std::string name = "Sadiq";\n\n    std::cout << name << " is " << age << std::endl;\n    std::cout << "Price: " << price << std::endl;\n    std::cout << "Grade: " << grade << ", passed: " << passed << std::endl;\n    return 0;\n}',
+   out:"Sadiq is 25\nPrice: 9.99\nGrade: A, passed: 1",
+   note:"Notice bool prints as 1 for true and 0 for false. char values use single quotes; strings use double quotes."},
+  {title:"Changing a variable",file:"change.cpp",
+   code:'#include <iostream>\n\nint main() {\n    int count = 5;\n    std::cout << "Start: " << count << std::endl;\n    count = count + 3;\n    std::cout << "After +3: " << count << std::endl;\n    count = count * 2;\n    std::cout << "Doubled: " << count << std::endl;\n    return 0;\n}',
+   out:"Start: 5\nAfter +3: 8\nDoubled: 16",
+   note:"A variable's value can change as the program runs. The box keeps its name but its contents update."}
+ ],
+ quiz:[
+  {q:"What is a variable?",opts:["A fixed number","A named place in memory that stores a value","A type of loop","A compiler error"],a:1,e:"A variable is a named, typed storage location for a value."},
+  {q:"Which type holds a decimal number like 3.14?",opts:["int","char","double","bool"],a:2,e:"double holds decimal (floating-point) numbers."},
+  {q:"Which type holds true or false?",opts:["bool","int","string","char"],a:0,e:"bool holds exactly true or false."},
+  {q:"What surrounds a single char value?",opts:["Double quotes","Single quotes","Angle brackets","Nothing"],a:1,e:"A char uses single quotes: 'A'. Strings use double quotes."},
+  {q:"Which is a valid variable name?",opts:["2score","student_age","my name","int"],a:1,e:"student_age is valid. Names cannot start with a digit, contain spaces, or be keywords like int."}
+ ],
+ chal:{
+  bronze:{spec:"Declare an <code>int</code> variable for your age and a <code>std::string</code> for your name, then print <b>[name] is [age] years old</b>.",
+   starter:'#include <iostream>\n#include <string>\n\nint main() {\n    \n    return 0;\n}',
+   check:(c)=>/int\s+\w+\s*=/.test(c)&&/std::string\s+\w+\s*=/.test(c)&&/std::cout/.test(c),
+   hint:["Declare int age = ...; and std::string name = \"...\";","Then print them together with std::cout and <<.","Remember #include <string> at the top."],
+   test:'Declares an int and a string, prints them together'},
+  silver:{spec:"Declare two <code>double</code> variables (a price and a quantity), then compute and print the total cost.",
+   starter:'#include <iostream>\n\nint main() {\n    \n    return 0;\n}',
+   check:(c)=>{const d=(c.match(/double\s+\w+\s*=/g)||[]).length;return d>=2&&/\*/.test(c)&&/std::cout/.test(c);},
+   hint:["Declare double price = ...; and double qty = ...;","Multiply them: price * qty.","Print the result with std::cout."],
+   test:'Two doubles multiplied and printed'},
+  gold:{spec:"Use every basic type at least once (<code>int</code>, <code>double</code>, <code>char</code>, <code>bool</code>, <code>std::string</code>) to describe a product, and print a small labelled report.",
+   starter:'#include <iostream>\n#include <string>\n\nint main() {\n    \n    return 0;\n}',
+   check:(c)=>/int\s+\w+/.test(c)&&/double\s+\w+/.test(c)&&/char\s+\w+/.test(c)&&/bool\s+\w+/.test(c)&&/std::string\s+\w+/.test(c),
+   hint:["Declare one variable of each type: int, double, char, bool, std::string.","For example: product name (string), stock (int), price (double), grade (char), inStock (bool).","Then print each on a labelled line."],
+   test:'Uses int, double, char, bool, and string; prints a report'}
+ }
+};
+
+CONTENT[5]={
+ story:"So far your programs have only spoken. Now they will listen. Input turns a fixed program into an interactive one — a calculator that asks for numbers, a greeter that learns your name. This is where programs start to feel alive.",
+ navigator:["Reading input with std::cin","Reading whole lines with getline","Formatting output neatly","Reading several values at once"],
+ learn:[
+  {h:"Reading input with cin",b:[
+   {t:'p',x:"<code>std::cin</code> is the <b>standard input stream</b>. It reads what the user types. The <code>&gt;&gt;</code> operator pulls input into a variable."},
+   {t:'code',x:'int age;\nstd::cout << "Enter your age: ";\nstd::cin >> age;'},
+   {t:'concept',h:"Mirror image of cout",x:"cout uses <code>&lt;&lt;</code> to send output out. cin uses <code>&gt;&gt;</code> to pull input in. The arrows point in the direction the data flows."}
+  ]},
+  {h:"Reading whole lines",b:[
+   {t:'p',x:"<code>std::cin &gt;&gt; name</code> stops reading at the first space — so it cannot read \"Sadiq Ahmed\" fully. For a whole line including spaces, use <code>std::getline</code>:"},
+   {t:'code',x:'std::string fullName;\nstd::getline(std::cin, fullName);'},
+   {t:'warn',h:"Mixing >> and getline",x:"After reading a number with >>, a leftover newline can confuse the next getline. This is a common early snag — Chapter 5 in the book shows the fix (ignore the leftover newline)."}
+  ]},
+  {h:"Formatting output",b:[
+   {t:'p',x:"You can control how numbers appear. Including <code>&lt;iomanip&gt;</code> unlocks tools like fixed decimal places:"},
+   {t:'code',x:'#include <iomanip>\nstd::cout << std::fixed << std::setprecision(2) << 3.14159;\n// prints 3.14'},
+   {t:'good',h:"Readable output matters",x:"A price should read 9.50, not 9.5 or 9.499999. Formatting makes your program look finished."}
+  ]},
+  {h:"Reading several values",b:[
+   {t:'p',x:"You can read multiple values in one statement — the user separates them with spaces or newlines:"},
+   {t:'code',x:'int a, b;\nstd::cin >> a >> b;   // user types: 5 8'},
+   {t:'p',x:"This reads the first number into a and the second into b."}
+  ]}
+ ],
+ code:[
+  {title:"A simple greeter",file:"greet.cpp",
+   code:'#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::cout << "What is your name? ";\n    std::cin >> name;\n    std::cout << "Nice to meet you, " << name << "!" << std::endl;\n    return 0;\n}',
+   out:"What is your name? [user types: Sadiq]\nNice to meet you, Sadiq!",
+   note:"This program waits for input, then responds. In this preview the input is shown for you; on your machine you would type it."},
+  {title:"Adding two numbers",file:"add2.cpp",
+   code:'#include <iostream>\n\nint main() {\n    int a, b;\n    std::cout << "Enter two numbers: ";\n    std::cin >> a >> b;\n    std::cout << a << " + " << b << " = " << a + b << std::endl;\n    return 0;\n}',
+   out:"Enter two numbers: [user types: 12 8]\n12 + 8 = 20",
+   note:"Two values are read in one statement, then added. The user separates them with a space."},
+  {title:"Formatted price output",file:"price.cpp",
+   code:'#include <iostream>\n#include <iomanip>\n\nint main() {\n    double price = 9.5;\n    std::cout << std::fixed << std::setprecision(2);\n    std::cout << "Price: $" << price << std::endl;\n    return 0;\n}',
+   out:"Price: $9.50",
+   note:"Without formatting, 9.5 would print as 9.5. setprecision(2) with fixed shows exactly two decimal places."}
+ ],
+ quiz:[
+  {q:"What does <code>std::cin</code> do?",opts:["Prints output","Reads user input","Ends the program","Includes a library"],a:1,e:"std::cin reads input the user types."},
+  {q:"Which operator pulls input into a variable with cin?",opts:["<<","&gt;&gt;","==","+"],a:1,e:"cin uses >> to extract input into a variable."},
+  {q:"Why use <code>std::getline</code> instead of <code>cin &gt;&gt;</code> for a name?",opts:["It is faster","It reads a whole line including spaces","It only reads numbers","It formats output"],a:1,e:"getline reads an entire line; cin >> stops at the first space."},
+  {q:"What does <code>std::setprecision(2)</code> with <code>std::fixed</code> do?",opts:["Rounds to 2 whole numbers","Shows exactly 2 decimal places","Reads 2 values","Adds 2 to a number"],a:1,e:"Together they format a number to two decimal places."},
+  {q:"<code>std::cin &gt;&gt; a &gt;&gt; b;</code> with input \"5 8\" gives:",opts:["a=5, b=8","a=8, b=5","a=58","an error"],a:0,e:"The first value goes into a, the second into b."}
+ ],
+ chal:{
+  bronze:{spec:"Ask the user for their name with <code>std::cin</code> and greet them by it.",
+   starter:'#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    \n    return 0;\n}',
+   check:(c)=>/std::cin\s*>>\s*\w+/.test(c)&&/std::cout/.test(c),
+   hint:["Prompt with std::cout, then read with std::cin >> name;","Then print a greeting using the name variable.","std::cin >> name; then std::cout << \"Hi \" << name;"],
+   test:'Reads a name with cin and greets the user'},
+  silver:{spec:"Read two numbers from the user and print their sum, difference, and product.",
+   starter:'#include <iostream>\n\nint main() {\n    int a, b;\n    \n    return 0;\n}',
+   check:(c)=>/std::cin\s*>>/.test(c)&&/\+/.test(c)&&/-/.test(c)&&/\*/.test(c)&&/std::cout/.test(c),
+   hint:["Read both numbers: std::cin >> a >> b;","Compute a+b, a-b, a*b.","Print all three on labelled lines."],
+   test:'Reads two numbers and prints sum, difference, product'},
+  gold:{spec:"Build a mini shop line: read a price (double) and a quantity (int), then print the total formatted to <b>2 decimal places</b> using <code>&lt;iomanip&gt;</code>.",
+   starter:'#include <iostream>\n#include <iomanip>\n\nint main() {\n    \n    return 0;\n}',
+   check:(c)=>/std::cin\s*>>/.test(c)&&/double/.test(c)&&/int/.test(c)&&/setprecision/.test(c)&&/\*/.test(c),
+   hint:["Read double price and int qty with std::cin.","Multiply price * qty for the total.","Use std::fixed << std::setprecision(2) before printing the total."],
+   test:'Reads price and quantity, prints total to 2 decimal places'}
+ }
+};
+/* ============================================================
+   STATE + PERSISTENCE
+   ============================================================ */
+const LS_KEY='cpp_zero_pro_v1';
+let STATE=load();
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(LS_KEY));if(s)return s;}catch(e){}
+  return {xp:0,streak:0,lastDay:null,progress:{},quizzes:{},chals:{},badges:{},name:"Learner"};
+}
+function save(){localStorage.setItem(LS_KEY,JSON.stringify(STATE));}
+function today(){return new Date().toISOString().slice(0,10);}
+function bumpStreak(){
+  const t=today();
+  if(STATE.lastDay===t)return;
+  const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  STATE.streak=(STATE.lastDay===y)?STATE.streak+1:1;
+  STATE.lastDay=t; save(); refreshStats();
+}
+function addXp(n,label){
+  STATE.xp+=n; bumpStreak(); save(); refreshStats();
+  toast(`+${n} XP`,label||'Nice work');
+  checkBadges();
+}
+function refreshStats(){
+  const done=Object.values(STATE.progress).filter(p=>p==='done'&&false).length;
+  const chDone=chaptersDone();
+  qs('#railXp').textContent=STATE.xp;
+  qs('#railStreak').textContent=STATE.streak;
+  qs('#railDone').textContent=chDone;
+  qs('#topXp').textContent=STATE.xp;
+  qs('#topStreak').textContent=STATE.streak;
+}
+function lessonKey(ch,tab){return `c${ch}_${tab}`;}
+function chapterComplete(ch){
+  return ['learn','code','quiz'].every(t=>STATE.progress[lessonKey(ch,t)]==='done');
+}
+function chapterStarted(ch){
+  return ['learn','code','quiz','chal'].some(t=>STATE.progress[lessonKey(ch,t)]==='done');
+}
+function chaptersDone(){let n=0;for(let c=1;c<=60;c++)if(chapterComplete(c))n++;return n;}
+function markDone(ch,tab){
+  const k=lessonKey(ch,tab);
+  if(STATE.progress[k]==='done')return false;
+  STATE.progress[k]='done'; save(); refreshStats(); return true;
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function qs(s){return document.querySelector(s);}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+let toastTimer;
+function toast(main,sub){
+  const t=qs('#toast');
+  t.innerHTML=`<span class="xp-badge">${main}</span> ${sub||''}`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+function confetti(){
+  const colors=['#25C9C0','#E8A33D','#3B82F6','#8B5CF6','#22B07D'];
+  for(let i=0;i<40;i++){
+    const c=el('div');
+    c.style.cssText=`position:fixed;width:9px;height:9px;background:${colors[i%5]};left:${50+(Math.random()-.5)*40}%;top:40%;z-index:200;border-radius:2px;pointer-events:none;transition:all 1.1s cubic-bezier(.2,.8,.3,1)`;
+    document.body.appendChild(c);
+    requestAnimationFrame(()=>{
+      c.style.top=(70+Math.random()*25)+'%';
+      c.style.left=(Math.random()*100)+'%';
+      c.style.opacity='0';
+      c.style.transform=`rotate(${Math.random()*720}deg)`;
+    });
+    setTimeout(()=>c.remove(),1200);
+  }
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function route(){
+  const h=location.hash.slice(1)||'home';
+  const parts=h.split('/');
+  const view=qs('#view');
+  view.scrollTop=0; window.scrollTo(0,0);
+  document.querySelectorAll('.rail-link').forEach(l=>l.classList.toggle('on',l.dataset.route===parts[0]));
+  qs('#rail').classList.remove('open');
+  if(parts[0]==='home')renderHome(view);
+  else if(parts[0]==='learn')renderLearn(view);
+  else if(parts[0]==='chapter')renderChapter(view,+parts[1]);
+  else if(parts[0]==='lesson')renderLesson(view,+parts[1],parts[2]||'learn');
+  else if(parts[0]==='challenges')renderChallenges(view);
+  else if(parts[0]==='quizzes')renderQuizzes(view);
+  else if(parts[0]==='playground')renderPlayground(view);
+  else if(parts[0]==='reference')renderReference(view);
+  else if(parts[0]==='profile')renderProfile(view);
+  else renderHome(view);
+}
+window.addEventListener('hashchange',route);
+function go(h){location.hash=h;}
+function crumb(html){qs('#crumb').innerHTML=html;}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+function renderHome(v){
+  crumb('<b>Home</b>');
+  const chDone=chaptersDone();
+  v.innerHTML=`
+  <div class="hero">
+    <div class="hero-eyebrow">◆ 60 chapters · completely free</div>
+    <h1>Go from your <em>first line of code</em> to professional C++.</h1>
+    <p>The complete journey — 6 parts, 60 chapters, hundreds of runnable examples and challenges. Read, run, and solve, right in your browser.</p>
+    <div class="hero-cta">
+      <button class="btn cyan lg" onclick="resumeOrStart()">${STATE.xp>0?'Continue learning':'Start Chapter 1'} →</button>
+      <button class="btn ghost lg" style="color:#cfe;border-color:#2a4a6e" onclick="go('learn')">View course map</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><b>60</b><span>Chapters</span></div>
+      <div class="hs"><b>6</b><span>Parts</span></div>
+      <div class="hs"><b>${chDone}</b><span>You've done</span></div>
+      <div class="hs"><b>${STATE.xp}</b><span>Your XP</span></div>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="n">01</span><h2>How it works</h2><div class="line"></div></div>
+  <div class="how">
+    <div class="how-card"><span class="step">01</span><div class="how-ic" style="background:#E3F0FF">📖</div><h3>Read the lesson</h3><p>Short, clear explanations — one idea per screen. No walls of text.</p></div>
+    <div class="how-card"><span class="step">02</span><div class="how-ic" style="background:#E5F7F0">▶</div><h3>Run the code</h3><p>Every example is editable. Change it, run it, see what happens.</p></div>
+    <div class="how-card"><span class="step">03</span><div class="how-ic" style="background:#F0E7FE">🏆</div><h3>Solve the challenge</h3><p>Bronze, Silver, Gold. Write real code and get it checked instantly.</p></div>
+  </div>
+
+  <div class="sec-head"><span class="n">02</span><h2>Your journey — 6 parts</h2><div class="line"></div></div>
+  <div class="parts-grid">${PARTS.map(partCard).join('')}</div>
+
+  <div class="sec-head"><span class="n">03</span><h2>Everything you get</h2><div class="line"></div></div>
+  <div class="feat-grid">
+    ${[['🖥️','Runnable code'],['🎯','Challenges everywhere'],['🏅','7 certificates'],['🔥','Streak tracking'],['◆','XP & badges'],['📱','Works on mobile'],['📚','Full reference'],['💾','Progress saved']].map(f=>`<div class="feat-chip"><div class="fi">${f[0]}</div><span>${f[1]}</span></div>`).join('')}
+  </div>`;
+}
+function partCard(p){
+  const total=p.chapters.length, done=p.chapters.filter(chapterComplete).length;
+  const pct=Math.round(done/total*100);
+  return `<div class="part-card" onclick="go('learn')">
+    <div class="pc-top">
+      <span class="part-num" style="background:${p.color}">PART ${p.n}</span>
+      <span class="diff ${p.diff}">${p.diff==='beg'?'Beginner':p.diff==='int'?'Intermediate':'Advanced'}</span>
+    </div>
+    <h3>${p.title}</h3>
+    <div class="rng">${p.range} · ${p.hrs}</div>
+    <p>${p.desc}</p>
+    <div class="pc-meta"><span><b>${total}</b> chapters</span><span><b>${total*5}</b>≈ lessons</span><span><b>${total*3}</b> challenges</span></div>
+    <div class="pbar"><i style="width:${pct}%"></i></div>
+    <div class="pc-prog"><span>${done}/${total} done</span><span>${pct}%</span></div>
+  </div>`;
+}
+function resumeOrStart(){
+  for(let c=1;c<=60;c++){if(!chapterComplete(c)){go('chapter/'+c);return;}}
+  go('chapter/1');
+}
+/* ============================================================
+   COURSE MAP
+   ============================================================ */
+function renderLearn(v){
+  crumb('<b>Course Map</b>');
+  const total=60, done=chaptersDone(), pct=Math.round(done/60*100);
+  v.innerHTML=`
+   <div class="sec-head" style="margin-top:6px"><h2 class="disp">Your C++ Journey</h2><div class="line"></div><span class="n">${done}/60 chapters</span></div>
+   <div class="pbar" style="margin-bottom:26px"><i style="width:${pct}%"></i></div>
+   ${PARTS.map(p=>mapPart(p)).join('')}`;
+}
+function mapPart(p){
+  const done=p.chapters.filter(chapterComplete).length;
+  const closed = done===0 && p.n>1 ? '' : '';
+  return `<div class="map-part" id="mp${p.n}">
+    <div class="map-part-head" onclick="qs('#mp${p.n}').classList.toggle('closed')">
+      <span class="pn" style="background:${p.color};color:#fff">P${p.n}</span>
+      <h3>${p.title}</h3>
+      <span class="mp-prog">${done}/${p.chapters.length}</span>
+      <span class="chev">▼</span>
+    </div>
+    <div class="ch-list">
+      ${p.chapters.map(chRow).join('')}
+    </div></div>`;
+}
+function chRow(ch){
+  const t=CH_TITLES[ch], done=chapterComplete(ch), prog=!done&&chapterStarted(ch);
+  const hasContent=!!CONTENT[ch];
+  return `<div class="ch-row" onclick="go('chapter/${ch}')">
+    <div class="ch-check ${done?'done':prog?'prog':''}">${done?'✓':prog?'•':''}</div>
+    <div class="ch-num">${String(ch).padStart(2,'0')}</div>
+    <div class="ch-info"><h4>${t[0]}</h4><p>${t[1]}</p></div>
+    <div class="ch-meta">
+      ${hasContent?'<span>▸ ready</span>':'<span style="color:#B9C0CC">outline</span>'}
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   CHAPTER LANDING
+   ============================================================ */
+function renderChapter(v,ch){
+  const t=CH_TITLES[ch], p=partOf(ch), c=CONTENT[ch];
+  crumb(`<a onclick="go('learn')" style="cursor:pointer;color:var(--tx3)">Course Map</a> › <b>Ch ${ch}</b>`);
+  if(!c){
+    v.innerHTML=`
+     <div class="lesson-head">
+       <div class="lh-top">PART ${p.n} · ${p.title} <span class="sep">•</span> CHAPTER ${ch}</div>
+       <h1>${t[0]}</h1>
+       <p style="color:var(--tx2);font-size:15px">${t[1]}</p>
+     </div>
+     <div class="panel">
+       <div class="empty-state">
+         <div class="es-ic">📘</div>
+         <h3>Full interactive content coming for this chapter</h3>
+         <p style="max-width:440px;margin:0 auto 6px">This chapter is fully written in the companion book. The interactive lessons, examples, quizzes, and challenges follow the same structure you can already use in Chapters 1–5.</p>
+         <p style="color:var(--tx3);font-size:13px">Every chapter uses the same engine — see Chapter 1 for a complete working example.</p>
+         <div style="margin-top:22px;display:flex;gap:10px;justify-content:center">
+           <button class="btn ghost sm" onclick="go('chapter/${ch>1?ch-1:1}')">← Chapter ${ch>1?ch-1:1}</button>
+           <button class="btn cyan sm" onclick="go('chapter/1')">Try Chapter 1 →</button>
+         </div>
+       </div>
+     </div>`;
+    return;
+  }
+  const nav=c.navigator.map(n=>`<li>${n}</li>`).join('');
+  const lessons=[
+    {tab:'learn',type:'LEARN',cls:'tb-learn',title:'Learn the concepts',dur:c.learn.length+' screens · ~'+(c.learn.length+1)+' min'},
+    {tab:'code',type:'CODE',cls:'tb-code',title:'Run the code examples',dur:c.code.length+' examples · ~5 min'},
+    {tab:'quiz',type:'QUIZ',cls:'tb-quiz',title:'Check your understanding',dur:c.quiz.length+' questions · ~4 min'},
+    {tab:'chal',type:'CHALLENGE',cls:'tb-chal',title:'Solve the challenge',dur:'Bronze · Silver · Gold'}
+  ];
+  v.innerHTML=`
+   <div class="lesson-head">
+     <div class="lh-top">PART ${p.n} · ${p.title} <span class="sep">•</span> CHAPTER ${ch}</div>
+     <h1>${t[0]}</h1>
+     <p style="color:var(--tx2);font-size:15px;margin-bottom:2px">${t[1]}</p>
+   </div>
+   <div class="callout co-analogy" style="margin-bottom:18px"><div class="cl-h">📖 The story</div>${c.story}</div>
+   <div class="sec-head" style="margin:10px 0 14px"><h2 class="disp" style="font-size:19px">In this chapter</h2><div class="line"></div></div>
+   <ul class="learn-body" style="margin-bottom:24px">${nav}</ul>
+   <div class="sec-head" style="margin:10px 0 14px"><h2 class="disp" style="font-size:19px">Lessons</h2><div class="line"></div></div>
+   ${lessons.map(l=>{
+     const done=STATE.progress[lessonKey(ch,l.tab)]==='done';
+     return `<div class="ch-row" style="border:1px solid var(--line);border-radius:12px;margin-bottom:10px" onclick="go('lesson/${ch}/${l.tab}')">
+       <div class="ch-check ${done?'done':''}">${done?'✓':''}</div>
+       <div class="ch-info"><h4>${l.title}</h4><p>${l.dur}</p></div>
+       <span class="type-badge ${l.cls}">${l.type}</span>
+       <span class="btn cyan sm" style="pointer-events:none">${done?'Review':'Start'}</span>
+     </div>`;
+   }).join('')}
+   <div class="lesson-foot">
+     <button class="btn ghost" onclick="go('chapter/${ch>1?ch-1:1}')">← Previous</button>
+     <button class="btn ghost" onclick="go('chapter/${ch<60?ch+1:60}')">Next →</button>
+   </div>`;
+}
+/* ============================================================
+   LESSON PAGE — 4 tabs
+   ============================================================ */
+let LSCREEN=0, LQ=0, LQSCORE=0, LTIER='bronze', LHINT=0;
+function renderLesson(v,ch,tab){
+  const c=CONTENT[ch]; const t=CH_TITLES[ch]; const p=partOf(ch);
+  if(!c){go('chapter/'+ch);return;}
+  crumb(`<a onclick="go('chapter/${ch}')" style="cursor:pointer;color:var(--tx3)">Ch ${ch}</a> › <b>${tab.toUpperCase()}</b>`);
+  const tabs=[['learn','LEARN','Learn'],['code','CODE','Code'],['quiz','QUIZ','Quiz'],['chal','CHALLENGE','Challenge']];
+  const tabBar=tabs.map(([k,_,lbl])=>{
+    const done=STATE.progress[lessonKey(ch,k)]==='done';
+    return `<button class="tab ${tab===k?'on':''}" onclick="go('lesson/${ch}/${k}')">
+      ${done?'<span class="done-dot">✓</span>':`<span class="tc">${k==='learn'?1:k==='code'?2:k==='quiz'?3:4}</span>`} ${lbl}</button>`;
+  }).join('');
+  const badgeMap={learn:['LEARN','tb-learn'],code:['CODE','tb-code'],quiz:['QUIZ','tb-quiz'],chal:['CHALLENGE','tb-chal']};
+  const bm=badgeMap[tab];
+  v.innerHTML=`
+   <div class="lesson-head">
+     <div class="lh-top">CHAPTER ${ch} <span class="sep">•</span> ${t[0]}</div>
+     <h1>${tabTitle(tab,c)}</h1>
+     <div class="lh-meta">
+       <span class="type-badge ${bm[1]}">${bm[0]}</span>
+       <span class="dur">${tabDur(tab,c)}</span>
+     </div>
+   </div>
+   <div class="tabs">${tabBar}</div>
+   <div class="panel" id="lpanel"></div>
+   <div class="lesson-foot">
+     <button class="btn ghost" onclick="prevTab(${ch},'${tab}')">← Back</button>
+     <button class="btn cyan" id="nextBtn" onclick="nextTab(${ch},'${tab}')">Next →</button>
+   </div>`;
+  LSCREEN=0;LQ=0;LQSCORE=0;LTIER='bronze';LHINT=0;
+  if(tab==='learn')drawLearn(ch);
+  else if(tab==='code')drawCode(ch);
+  else if(tab==='quiz')drawQuiz(ch);
+  else if(tab==='chal')drawChal(ch);
+}
+function tabTitle(tab,c){return {learn:'Learn the concepts',code:'Run the code examples',quiz:'Check your understanding',chal:'Solve the challenge'}[tab];}
+function tabDur(tab,c){return {learn:c.learn.length+' screens',code:c.code.length+' runnable examples',quiz:c.quiz.length+' questions',chal:'3 difficulty tiers'}[tab];}
+
+function prevTab(ch,tab){
+  const order=['learn','code','quiz','chal'];const i=order.indexOf(tab);
+  if(i>0)go('lesson/'+ch+'/'+order[i-1]);else go('chapter/'+ch);
+}
+function nextTab(ch,tab){
+  const order=['learn','code','quiz','chal'];const i=order.indexOf(tab);
+  if(i<3)go('lesson/'+ch+'/'+order[i+1]);
+  else{ // finished challenge tab -> chapter done?
+    if(chapterComplete(ch)){go('chapter/'+ch);} else go('chapter/'+ch);
+  }
+}
+
+/* ---- LEARN tab ---- */
+function drawLearn(ch){
+  const c=CONTENT[ch]; const screens=c.learn;
+  const panel=qs('#lpanel');
+  function render(){
+    const s=screens[LSCREEN];
+    const dots=screens.map((_,i)=>`<span class="sdot ${i===LSCREEN?'on':i<LSCREEN?'seen':''}"></span>`).join('');
+    panel.innerHTML=`
+      <div class="screen-nav">
+        <div class="screen-dots">${dots}</div>
+        <span class="screen-count">Screen ${LSCREEN+1} of ${screens.length}</span>
+      </div>
+      <div class="learn-body">
+        <h2>${s.h}</h2>
+        ${s.b.map(blockHtml).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:24px">
+        <button class="btn ghost sm" ${LSCREEN===0?'disabled':''} onclick="lScreen(-1)">← Previous screen</button>
+        ${LSCREEN<screens.length-1
+          ?`<button class="btn cyan sm" onclick="lScreen(1)">Next screen →</button>`
+          :`<button class="btn cyan sm" onclick="finishLearn(${ch})">Finish · +${screens.length*5} XP →</button>`}
+      </div>`;
+  }
+  window.lScreen=(d)=>{LSCREEN=Math.max(0,Math.min(screens.length-1,LSCREEN+d));render();};
+  window.finishLearn=(ch)=>{
+    if(markDone(ch,'learn'))addXp(screens.length*5,'Lesson complete');
+    go('lesson/'+ch+'/code');
+  };
+  render();
+}
+function blockHtml(b){
+  if(b.t==='p')return `<p>${b.x}</p>`;
+  if(b.t==='ul')return `<ul>${b.x.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+  if(b.t==='code')return `<div class="code-wrap"><div class="editor" style="min-height:auto">${esc(b.x)}</div></div>`;
+  if(b.t==='concept')return `<div class="callout co-concept"><div class="cl-h">💡 ${b.h}</div>${b.x}</div>`;
+  if(b.t==='warn')return `<div class="callout co-warn"><div class="cl-h">⚠️ ${b.h}</div>${b.x}</div>`;
+  if(b.t==='good')return `<div class="callout co-good"><div class="cl-h">✓ ${b.h}</div>${b.x}</div>`;
+  if(b.t==='analogy')return `<div class="callout co-analogy"><div class="cl-h">🔗 ${b.h}</div>${b.x}</div>`;
+  return '';
+}
+
+/* ---- CODE tab ---- */
+function drawCode(ch){
+  const c=CONTENT[ch]; let idx=0;
+  const panel=qs('#lpanel');
+  function render(){
+    const ex=c.code[idx];
+    panel.innerHTML=`
+      <div class="screen-nav">
+        <span class="screen-count" style="font-family:var(--disp);font-size:16px;font-weight:600;color:var(--tx)">${ex.title}</span>
+        <span class="screen-count">Example ${idx+1} of ${c.code.length}</span>
+      </div>
+      ${ex.predict?`<div class="predict"><b>Predict first:</b> ${ex.predict}</div>`:''}
+      <div class="code-wrap">
+        <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span class="code-file">${ex.file}</span>
+          <div class="code-actions">
+            <button class="mini-btn" onclick="resetCode(${idx})">↺ Reset</button>
+            <button class="mini-btn run" onclick="runCode(${idx})">▶ Run</button>
+          </div>
+        </div>
+        <textarea class="editor" id="ed${idx}" spellcheck="false">${esc(ex.code)}</textarea>
+        <div class="output" id="op${idx}"><span class="out-label">Output</span><span class="sys">Press Run to execute ▶</span></div>
+      </div>
+      <p style="font-size:13.5px;color:var(--tx2);background:var(--paper2);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:18px">${ex.note}</p>
+      <div style="display:flex;justify-content:space-between">
+        <button class="btn ghost sm" ${idx===0?'disabled':''} onclick="codeNav(-1)">← Previous</button>
+        ${idx<c.code.length-1
+          ?`<button class="btn cyan sm" onclick="codeNav(1)">Next example →</button>`
+          :`<button class="btn cyan sm" onclick="finishCode(${ch})">Done · +${c.code.length*5} XP →</button>`}
+      </div>`;
+  }
+  window.codeNav=(d)=>{idx=Math.max(0,Math.min(c.code.length-1,idx+d));render();};
+  window.resetCode=(i)=>{qs('#ed'+i).value=c.code[i].code;qs('#op'+i).innerHTML='<span class="out-label">Output</span><span class="sys">Press Run to execute ▶</span>';};
+  window.runCode=(i)=>{
+    const op=qs('#op'+i);
+    op.innerHTML='<span class="out-label">Output</span><span class="sys">Compiling…</span>';
+    setTimeout(()=>{
+      const code=qs('#ed'+i).value;
+      const r=simulateRun(code,c.code[i]);
+      op.innerHTML=`<span class="out-label">Output</span>${r}`;
+      if(!STATE.progress[lessonKey(ch,'code')+'_ran']){STATE.progress[lessonKey(ch,'code')+'_ran']=true;save();}
+    },420);
+  };
+  window.finishCode=(ch)=>{
+    if(markDone(ch,'code'))addXp(c.code.length*5,'Examples explored');
+    go('lesson/'+ch+'/quiz');
+  };
+  render();
+}
+/* A friendly simulated runner: shows expected output for the original example,
+   and does light pattern-based interpretation for simple edits. Honest about limits. */
+function simulateRun(code,ex){
+  const norm=s=>s.replace(/\s+/g,' ').trim();
+  if(norm(code)===norm(ex.code))return esc(ex.out);
+  // try to extract cout string literals for simple modified programs
+  const outs=[];
+  const re=/std::cout\s*<<([^;]+);/g; let m;
+  while((m=re.exec(code))){
+    let line=m[1], buf='';
+    const parts=line.split('<<');
+    for(let part of parts){
+      part=part.trim();
+      if(part==='std::endl'||part==='"\\n"'){buf+='\n';continue;}
+      const str=part.match(/^"((?:[^"\\]|\\.)*)"$/);
+      if(str){buf+=str[1].replace(/\\n/g,'\n').replace(/\\t/g,'\t').replace(/\\"/g,'"');continue;}
+      const numExpr=part.match(/^[\d\s+\-*/().]+$/);
+      if(numExpr){try{buf+=String(eval(part));continue;}catch(e){}}
+      // unknown token (variable) — show placeholder
+      if(part&&part!=='std::endl')buf+='…';
+    }
+    outs.push(buf);
+  }
+  if(outs.length){
+    let text=outs.join('');
+    if(!text.endsWith('\n'))text+='\n';
+    return esc(text.replace(/\n$/,''))+(text.includes('…')?'<br><span class="sys">(…marks a variable value — run this on a real compiler to see it)</span>':'');
+  }
+  return `<span class="sys">This browser preview runs the built-in examples directly. For your edited program, compile it locally with:<br>g++ -std=c++17 -Wall file.cpp -o file &amp;&amp; ./file</span>`;
+}
+/* ---- QUIZ tab ---- */
+function drawQuiz(ch){
+  const c=CONTENT[ch]; const qs_=c.quiz; const panel=qs('#lpanel');
+  let answered=false;
+  function render(){
+    if(LQ>=qs_.length){renderResult();return;}
+    const q=qs_[LQ];
+    panel.innerHTML=`
+      <div class="quiz-prog">Question ${LQ+1} of ${qs_.length} · Score ${LQSCORE}/${LQ}</div>
+      <div class="quiz-q">
+        <h3>${q.q}</h3>
+        <div id="opts">${q.opts.map((o,i)=>`<div class="opt" data-i="${i}" onclick="answerQ(${i})"><span class="letter">${'ABCD'[i]}</span> ${o}<span class="mark"></span></div>`).join('')}</div>
+        <div id="qexp"></div>
+      </div>`;
+    answered=false;
+  }
+  window.answerQ=(i)=>{
+    if(answered)return; answered=true;
+    const q=qs_[LQ];
+    const opts=panel.querySelectorAll('.opt');
+    opts.forEach(o=>{o.classList.add('disabled');
+      const oi=+o.dataset.i;
+      if(oi===q.a){o.classList.add('correct');o.querySelector('.mark').textContent='✓';}
+      if(oi===i&&i!==q.a){o.classList.add('wrong');o.querySelector('.mark').textContent='✕';}
+    });
+    const correct=i===q.a;
+    if(correct)LQSCORE++;
+    qs('#qexp').innerHTML=`<div class="explain"><b>${correct?'Correct! ':'Not quite. '}</b>${q.e}</div>
+      <button class="btn cyan sm" onclick="nextQ(${ch})">${LQ<qs_.length-1?'Next question →':'See result →'}</button>`;
+  };
+  window.nextQ=(ch)=>{LQ++;render();};
+  function renderResult(){
+    const pct=Math.round(LQSCORE/qs_.length*100);
+    const pass=pct>=60;
+    const first=markDone(ch,'quiz');
+    const xp=LQSCORE*10;
+    if(first)addXp(xp,`Quiz: ${LQSCORE}/${qs_.length}`);
+    panel.innerHTML=`
+      <div class="quiz-result">
+        <div class="score-ring">${ring(pct,pass?'var(--green)':'var(--amber)')}</div>
+        <h3>${pass?'Well done!':'Good effort!'}</h3>
+        <p>You scored <b>${LQSCORE} / ${qs_.length}</b> — ${pct}%${first?` · earned ${xp} XP`:''}</p>
+        <div style="display:flex;gap:10px;justify-content:center">
+          <button class="btn ghost sm" onclick="retryQuiz(${ch})">↺ Try again</button>
+          <button class="btn cyan sm" onclick="go('lesson/${ch}/chal')">On to the challenge →</button>
+        </div>
+      </div>`;
+  }
+  window.retryQuiz=(ch)=>{LQ=0;LQSCORE=0;drawQuiz(ch);};
+  render();
+}
+function ring(pct,color){
+  const r=48,circ=2*Math.PI*r,off=circ*(1-pct/100);
+  return `<svg width="110" height="110" viewBox="0 0 110 110">
+    <circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--paper2)" stroke-width="10"/>
+    <circle cx="55" cy="55" r="${r}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"
+      stroke-dasharray="${circ}" stroke-dashoffset="${off}" transform="rotate(-90 55 55)"/>
+    <text x="55" y="62" text-anchor="middle" font-family="var(--mono)" font-size="22" font-weight="700" fill="var(--tx)">${pct}%</text>
+  </svg>`;
+}
+
+/* ---- CHALLENGE tab ---- */
+function drawChal(ch){
+  const c=CONTENT[ch]; const panel=qs('#lpanel');
+  const xpMap={bronze:20,silver:40,gold:80};
+  function render(){
+    const t=c.chal[LTIER];
+    panel.innerHTML=`
+      <div class="chal-tier">
+        ${['bronze','silver','gold'].map(tier=>`
+          <button class="tier-btn ${tier} ${LTIER===tier?'on':''}" onclick="setTier('${tier}',${ch})">
+            <span class="medal">${tier==='bronze'?'🥉':tier==='silver'?'🥈':'🥇'}</span>
+            ${tier[0].toUpperCase()+tier.slice(1)} <span class="xp">+${xpMap[tier]}</span>
+          </button>`).join('')}
+      </div>
+      <div class="chal-spec">
+        <h4>${LTIER[0].toUpperCase()+LTIER.slice(1)} challenge</h4>
+        <p>${t.spec}</p>
+        <div class="test-case"><span class="tc-in">▸ Check</span> ${t.test}</div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span class="code-file">solution.cpp</span>
+          <div class="code-actions">
+            <button class="mini-btn" onclick="showHint(${ch})">💡 Hint</button>
+            <button class="mini-btn run" onclick="submitChal(${ch})">✓ Submit</button>
+          </div>
+        </div>
+        <textarea class="editor" id="ced" spellcheck="false">${esc(t.starter)}</textarea>
+      </div>
+      <div class="hint-box" id="hintbox"></div>
+      <div class="chal-result" id="cresult"></div>`;
+    LHINT=0;
+  }
+  window.setTier=(tier,ch)=>{LTIER=tier;render();};
+  window.showHint=(ch)=>{
+    const t=c.chal[LTIER];const box=qs('#hintbox');
+    if(LHINT>=t.hint.length){box.classList.add('show');box.innerHTML='💡 <b>That is all the hints for this tier.</b> Try the solution — you are close!';return;}
+    box.classList.add('show');
+    box.innerHTML=`💡 <b>Hint ${LHINT+1}:</b> ${t.hint[LHINT]}`;
+    LHINT++;
+  };
+  window.submitChal=(ch)=>{
+    const t=c.chal[LTIER]; const code=qs('#ced').value; const res=qs('#cresult');
+    let pass=false; try{pass=t.check(code);}catch(e){pass=false;}
+    if(pass){
+      res.className='chal-result pass';
+      const key=`c${ch}_chal_${LTIER}`; const first=!STATE.chals[key];
+      const xp=xpMap[LTIER];
+      res.innerHTML=`<h4>✓ Challenge passed!</h4>
+        <div class="test-row"><span style="color:var(--green)">✓</span> All checks passed${first?` · +${xp} XP`:''}</div>
+        <div style="margin-top:12px;display:flex;gap:9px">
+          ${LTIER!=='gold'?`<button class="btn amber sm" onclick="setTier('${LTIER==='bronze'?'silver':'gold'}',${ch})">Try ${LTIER==='bronze'?'Silver':'Gold'} →</button>`:''}
+          <button class="btn cyan sm" onclick="finishChal(${ch})">Finish chapter →</button>
+        </div>`;
+      if(first){STATE.chals[key]=true;markDone(ch,'chal');save();addXp(xp,`${LTIER} solved`);confetti();}
+      else toast('✓','Already solved');
+    }else{
+      res.className='chal-result fail';
+      res.innerHTML=`<h4>Not passing yet</h4>
+        <div class="test-row"><span style="color:var(--red)">✕</span> Your code does not yet meet the requirement.</div>
+        <p style="margin-top:8px;font-size:13px">Re-read the spec, or press <b>💡 Hint</b> for a nudge. Every attempt is progress.</p>`;
+    }
+  };
+  window.finishChal=(ch)=>{
+    if(chapterComplete(ch)){confetti();toast('🎉','Chapter complete!');}
+    go('chapter/'+ch);
+  };
+  render();
+}
+/* ============================================================
+   CHALLENGES LIBRARY
+   ============================================================ */
+function renderChallenges(v){
+  crumb('<b>Challenges</b>');
+  const avail=Object.keys(CONTENT).map(Number).sort((a,b)=>a-b);
+  let rows='';
+  avail.forEach(ch=>{
+    ['bronze','silver','gold'].forEach(tier=>{
+      const c=CONTENT[ch].chal[tier];
+      const done=!!STATE.chals[`c${ch}_chal_${tier}`];
+      const spec=c.spec.replace(/<[^>]+>/g,'');
+      rows+=`<div class="ch-row" style="border:1px solid var(--line);border-radius:11px;margin-bottom:9px" onclick="go('lesson/${ch}/chal')">
+        <div class="ch-check ${done?'done':''}">${done?'✓':''}</div>
+        <div class="ch-num">${'ABCD'[0]}</div>
+        <span class="type-badge ${tier==='bronze'?'tb-code':tier==='silver'?'tb-learn':'tb-quiz'}" style="text-transform:capitalize">${tier==='bronze'?'🥉 Bronze':tier==='silver'?'🥈 Silver':'🥇 Gold'}</span>
+        <div class="ch-info"><h4>Chapter ${ch}: ${CH_TITLES[ch][0]}</h4><p>${spec.slice(0,90)}${spec.length>90?'…':''}</p></div>
+        <span class="btn cyan sm" style="pointer-events:none">${done?'Review':'Solve'}</span>
+      </div>`;
+    });
+  });
+  const solved=Object.keys(STATE.chals).length;
+  v.innerHTML=`
+   <div class="sec-head" style="margin-top:6px"><h2 class="disp">Challenge Library</h2><div class="line"></div><span class="n">${solved} solved</span></div>
+   <p style="color:var(--tx2);margin-bottom:20px">Every chapter has three challenges — Bronze, Silver, and Gold. Write real C++ and get it checked instantly. More unlock as content is added for each chapter.</p>
+   ${rows}
+   <div style="margin-top:20px;padding:20px;background:var(--paper2);border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--tx3);font-size:13.5px">More challenges appear here as each chapter's interactive content is built — the engine is identical to the ones above.</div>`;
+}
+
+/* ============================================================
+   QUIZZES
+   ============================================================ */
+function renderQuizzes(v){
+  crumb('<b>Quizzes</b>');
+  const avail=Object.keys(CONTENT).map(Number).sort((a,b)=>a-b);
+  v.innerHTML=`
+   <div class="sec-head" style="margin-top:6px"><h2 class="disp">Quizzes</h2><div class="line"></div></div>
+   <p style="color:var(--tx2);margin-bottom:20px">Test your understanding chapter by chapter. Each quiz gives instant feedback and explanations.</p>
+   <div class="parts-grid">
+     ${avail.map(ch=>{
+       const done=STATE.progress[lessonKey(ch,'quiz')]==='done';
+       return `<div class="part-card" onclick="go('lesson/${ch}/quiz')">
+         <div class="pc-top"><span class="part-num" style="background:var(--amber)">CH ${ch}</span>
+           ${done?'<span class="diff beg">✓ Done</span>':'<span class="diff int">'+CONTENT[ch].quiz.length+' Q</span>'}</div>
+         <h3 style="font-size:17px">${CH_TITLES[ch][0]}</h3>
+         <div class="rng">${CONTENT[ch].quiz.length} questions · instant feedback</div>
+         <div class="btn cyan sm" style="pointer-events:none;margin-top:4px">${done?'Retake quiz':'Start quiz'} →</div>
+       </div>`;
+     }).join('')}
+   </div>
+   <div style="margin-top:20px;padding:20px;background:var(--paper2);border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--tx3);font-size:13.5px">Chapter, Part, Topic, and Blitz quiz modes from the plan all use this same engine. Quizzes for later chapters appear as their content is added.</div>`;
+}
+
+/* ============================================================
+   PLAYGROUND
+   ============================================================ */
+function renderPlayground(v){
+  crumb('<b>Playground</b>');
+  const templates={
+   'Hello World':'#include <iostream>\n\nint main() {\n    std::cout << "Hello from the playground!" << std::endl;\n    return 0;\n}',
+   'Variables':'#include <iostream>\n#include <string>\n\nint main() {\n    std::string name = "Sadiq";\n    int age = 25;\n    std::cout << name << " is " << age << std::endl;\n    return 0;\n}',
+   'Arithmetic':'#include <iostream>\n\nint main() {\n    int a = 12, b = 8;\n    std::cout << "Sum: " << a + b << std::endl;\n    std::cout << "Product: " << a * b << std::endl;\n    return 0;\n}'
+  };
+  v.innerHTML=`
+   <div class="sec-head" style="margin-top:6px"><h2 class="disp">Playground</h2><div class="line"></div></div>
+   <p style="color:var(--tx2);margin-bottom:16px">A free space to experiment. Pick a starter, edit, and run. Nothing here is graded.</p>
+   <div style="display:flex;gap:8px;margin-bottom:14px">
+     ${Object.keys(templates).map(k=>`<button class="btn ghost sm" onclick="loadTpl('${k}')">${k}</button>`).join('')}
+   </div>
+   <div class="code-wrap">
+     <div class="code-top"><div class="dots"><i></i><i></i><i></i></div><span class="code-file">playground.cpp</span>
+       <div class="code-actions"><button class="mini-btn run" onclick="pgRun()">▶ Run</button></div>
+     </div>
+     <textarea class="editor" id="pged" spellcheck="false" style="min-height:280px">${esc(templates['Hello World'])}</textarea>
+     <div class="output" id="pgout"><span class="out-label">Output</span><span class="sys">Press Run ▶</span></div>
+   </div>
+   <p style="font-size:12.5px;color:var(--tx3);margin-top:12px">This in-browser preview runs simple cout-based programs. For the full language — input, loops, classes, threads — compile locally with <span class="mono">g++ -std=c++17</span>, exactly as taught in Chapter 2.</p>`;
+  window.PGT=templates;
+  window.loadTpl=(k)=>{qs('#pged').value=window.PGT[k];qs('#pgout').innerHTML='<span class="out-label">Output</span><span class="sys">Press Run ▶</span>';};
+  window.pgRun=()=>{
+    const out=qs('#pgout');out.innerHTML='<span class="out-label">Output</span><span class="sys">Running…</span>';
+    setTimeout(()=>{out.innerHTML='<span class="out-label">Output</span>'+simulateRun(qs('#pged').value,{code:'',out:''});},380);
+  };
+}
+
+/* ============================================================
+   REFERENCE
+   ============================================================ */
+const REFS=[
+ ['REF-01','C++ Data Types','Sizes, ranges, and when to use each',()=>tbl(['Type','Holds','Example'],[['int','Whole numbers','42, -7'],['double','Decimals','3.14, -0.5'],['char','One character',"'A', '?'"],['bool','true / false','true'],['std::string','Text','"Sadiq"']])],
+ ['REF-08','STL Algorithm Cheat Sheet','sort, find, transform, accumulate…',()=>tbl(['Algorithm','Does'],[['std::sort','Sorts a range'],['std::find','Finds a value'],['std::count_if','Counts matching elements'],['std::transform','Applies a function to each'],['std::accumulate','Sums or reduces a range']])],
+ ['REF-09','Lambda Syntax','Capture modes at a glance',()=>tbl(['Syntax','Meaning'],[['[ ]','Capture nothing'],['[x]','Capture x by value'],['[&x]','Capture x by reference'],['[=]','Capture all by value'],['[&]','Capture all by reference']])],
+ ['REF-10','Smart Pointer Guide','unique vs shared vs weak',()=>tbl(['Pointer','Ownership'],[['unique_ptr','One owner, zero overhead'],['shared_ptr','Many owners, ref-counted'],['weak_ptr','Observes, does not own']])],
+ ['REF-19','Compiler Flags','The flags you will use daily',()=>tbl(['Flag','Effect'],[['-std=c++17','Use C++17 standard'],['-Wall -Wextra','Enable warnings'],['-g','Add debug symbols'],['-O2','Optimise'],['-fsanitize=address','Catch memory bugs']])],
+ ['REF-21','Git Commands','The everyday workflow',()=>tbl(['Command','Does'],[['git init','Start a repository'],['git add .','Stage changes'],['git commit -m','Save a snapshot'],['git push','Send to GitHub'],['git pull','Get latest changes']])]
+];
+function tbl(head,rows){return `<table class="ref-table"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;}
+function renderReference(v){
+  crumb('<b>Reference</b>');
+  v.innerHTML=`
+   <div class="sec-head" style="margin-top:6px"><h2 class="disp">Quick Reference</h2><div class="line"></div><span class="n">25 planned</span></div>
+   <p style="color:var(--tx2);margin-bottom:20px">Instant-access cheat sheets for when you are writing code. Click any card to open it.</p>
+   <div class="ref-grid" id="refgrid">
+     ${REFS.map((r,i)=>`<div class="ref-card" onclick="openRef(${i})"><div class="rc-code">${r[0]}</div><h4>${r[1]}</h4><p>${r[2]}</p></div>`).join('')}
+   </div>
+   <div id="refopen" style="margin-top:20px"></div>`;
+  window.openRef=(i)=>{
+    const r=REFS[i];
+    qs('#refopen').innerHTML=`<div class="panel"><div class="sec-head" style="margin:0 0 10px"><h2 class="disp" style="font-size:18px">${r[1]}</h2><div class="line"></div><span class="n">${r[0]}</span></div>${r[3]()}</div>`;
+    qs('#refopen').scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+}
+
+/* ============================================================
+   PROFILE
+   ============================================================ */
+const BADGES=[
+ ['first','🎯','First Steps','ch1'],['hello','👋','Hello World','ran'],
+ ['bronze','🥉','Challenger','anybronze'],['silver','🥈','Silver Knight','silver10'],
+ ['gold','🥇','Gold Seeker','gold5'],['s7','🔥','7-Day Streak','streak7'],
+ ['s30','⚡','30-Day Streak','streak30'],['p1','🏆','Part 1 Done','part1'],
+ ['quiz','🧠','Quiz Master','quiz100'],['book','📚','Book Worm','all60']
+];
+function checkBadges(){
+  const b=STATE.badges;
+  if(chapterStarted(1))b.first=1;
+  if(Object.keys(STATE.progress).some(k=>k.endsWith('_ran')))b.hello=1;
+  if(Object.keys(STATE.chals).some(k=>k.includes('bronze')))b.bronze=1;
+  if(Object.keys(STATE.chals).filter(k=>k.includes('silver')).length>=10)b.silver=1;
+  if(Object.keys(STATE.chals).filter(k=>k.includes('gold')).length>=5)b.gold=1;
+  if(STATE.streak>=7)b.s7=1;
+  if(STATE.streak>=30)b.s30=1;
+  if(PARTS[0].chapters.every(chapterComplete))b.p1=1;
+  if(chaptersDone()>=60)b.book=1;
+  save();
+}
+function renderProfile(v){
+  crumb('<b>Profile</b>');
+  checkBadges();
+  const chDone=chaptersDone();
+  const bronze=Object.keys(STATE.chals).filter(k=>k.includes('bronze')).length;
+  const silver=Object.keys(STATE.chals).filter(k=>k.includes('silver')).length;
+  const gold=Object.keys(STATE.chals).filter(k=>k.includes('gold')).length;
+  const quizzesDone=Object.keys(STATE.progress).filter(k=>k.match(/^c\d+_quiz$/)&&STATE.progress[k]==='done').length;
+  v.innerHTML=`
+   <div class="prof-head">
+     <div class="avatar">${(STATE.name||'L')[0].toUpperCase()}</div>
+     <div style="flex:1">
+       <h2>${STATE.name||'Learner'}</h2>
+       <p>On the journey from zero to professional C++</p>
+     </div>
+     <button class="btn ghost sm" onclick="renameUser()">Edit name</button>
+   </div>
+   <div class="stat-grid">
+     <div class="stat-card c1"><div class="sv">${STATE.xp}</div><div class="sl">Total XP</div></div>
+     <div class="stat-card c2"><div class="sv">${STATE.streak}</div><div class="sl">Day streak</div></div>
+     <div class="stat-card c3"><div class="sv">${chDone}/60</div><div class="sl">Chapters</div></div>
+     <div class="stat-card c4"><div class="sv">${bronze+silver+gold}</div><div class="sl">Challenges</div></div>
+   </div>
+   <div class="sec-head" style="margin:6px 0 14px"><h2 class="disp" style="font-size:18px">Progress across all 60 chapters</h2><div class="line"></div></div>
+   <div class="map60">
+     ${Array.from({length:60},(_,i)=>{const ch=i+1;const done=chapterComplete(ch);const prog=!done&&chapterStarted(ch);
+       return `<div class="m60 ${done?'done':prog?'prog':''}" title="Chapter ${ch}: ${CH_TITLES[ch][0]}" onclick="go('chapter/${ch}')">${ch}</div>`;}).join('')}
+   </div>
+   <div class="sec-head" style="margin:26px 0 14px"><h2 class="disp" style="font-size:18px">Badges</h2><div class="line"></div><span class="n">${Object.keys(STATE.badges).length}/${BADGES.length}</span></div>
+   <div class="badge-grid">
+     ${BADGES.map(b=>`<div class="badge ${STATE.badges[b[0]]?'earned':''}"><div class="bi">${b[1]}</div><div class="bn">${b[2]}</div></div>`).join('')}
+   </div>
+   <div style="margin-top:26px;text-align:center">
+     <button class="btn ghost sm" onclick="resetProgress()" style="color:var(--red);border-color:#f0cccc">Reset all progress</button>
+   </div>`;
+  window.renameUser=()=>{const n=prompt('Your name:',STATE.name);if(n){STATE.name=n.slice(0,20);save();renderProfile(v);}};
+  window.resetProgress=()=>{if(confirm('Reset all XP, streaks, and progress? This cannot be undone.')){localStorage.removeItem(LS_KEY);STATE=load();refreshStats();go('home');}};
+}
+
+/* ============================================================
+   SEARCH + INIT
+   ============================================================ */
+function doSearch(q){
+  q=q.toLowerCase().trim();if(!q)return;
+  for(let ch=1;ch<=60;ch++){
+    if(CH_TITLES[ch][0].toLowerCase().includes(q)||CH_TITLES[ch][1].toLowerCase().includes(q)){go('chapter/'+ch);return;}
+  }
+  toast('?','No exact match — try the course map');
+  go('learn');
+}
+document.querySelectorAll('.rail-link').forEach(l=>l.addEventListener('click',()=>go(l.dataset.route)));
+refreshStats();
+route();
+</script>
+</body>
+</html>
